@@ -77,7 +77,7 @@ def salt(train_path, check_csv, seed=7, max_salt=None, to_english=True):
 def build(root, out_path, repeat_rule=1, repeat_native=1, max_salt=None, salt_to_english=True, repeat_frames=1):
     root = Path(root)
     t = time_days(root / "data/synthetic/time-days-all.csv")
-    n = situations(root / "data/synthetic/situations-native-v0.3.jsonl")
+    n = situations(root / "data/synthetic/situations-native-v0.4.jsonl")
     s, nfix, ndrop = salt(root / "data/external/clean/salt-luganda-train.jsonl",
                           root / "data/external/outside-check-Group-1-2026-11-04.csv", max_salt=max_salt, to_english=salt_to_english)
     fr = time_frames(root / "data/synthetic/time-frames-v0.1.jsonl")
