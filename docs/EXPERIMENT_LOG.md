@@ -286,3 +286,21 @@ appended in chronological order.
 - **Targeted faults (private author check before scoring):** v0.2's wrong Luganda-hour->English conversions now correct on held-out hours (ssaawa nnya ez'okumakya -> 10:00am; ssaawa musanvu ez'emisana -> 1:00pm); English-reply traffic text now in Luganda; shop-closure notice no longer invented times or names.
 - **Remaining faults (group notes):** still adds an unrequested detail (CODESWITCH-005 "tomorrow morning"); a `<think>` block leaked into one answer (serving must strip Qwen3 thinking); two explanation answers returned in English; factuality/honesty weakest (described a likely-nonexistent book; gave a two-week weather forecast) with only ~5 honesty training examples.
 - **Decision and next step:** v0.3 is a measurable improvement over v0.2 and clearly beats Sunflower on time/days (5-0). Not yet release-grade on honesty and code-switching. Next: (1) strip/suppress `<think>` at serve time; (2) build many more honesty ("I can't know") and code-switching examples for v0.4; (3) keep SALT-into-Luganda-only. Serving v0.3 behind the beta chat is acceptable only with the think-strip fix and the beta "early version" label.
+
+---
+
+### EXP-2026-006 — Blind group comparison on P1 (base vs v0.4 adapter)
+
+- **Experiment ID:** EXP-2026-006
+- **Date:** 2026-11-16
+- **Dataset and version:** Pilot benchmark P1, 29 items (D-027). Training set train-v0.4.jsonl (5,462 ex: 201 native x6, 56 time/day x3, 44 time-frames x2, 4,000 SALT into-Luganda only). Adds set-4 honesty/code-switch/explain data.
+- **Model and tokenizer configuration:** Sunflower-14B 4-bit NF4, adapter runs/sunflower-v0.4. Trained free on Kaggle 2x T4 (bf16), ~6h, 1 epoch, 342 steps, final loss ~0.51-0.58. Benchmark answers <think>-stripped. Greedy, max_new_tokens 400.
+- **Compute environment:** Kaggle (free), 2x Tesla T4, committed background run.
+- **Budget and approval status:** $0 (free Kaggle). D-021 still covers paid RunPod separately.
+- **Procedure:** run_model for v0.4 on the pod earlier for base; v0.4 answers from Kaggle. benchmark.blind make; GROUP-1 scored blind; tally. Files: data/benchmark/answers-base.jsonl, answers-v0.4.jsonl, blind-p1-v0.4-Group-1-2026-11-16.csv, key in data/benchmark/keys/.
+- **Metrics:** Preference counts per category. No overall score (spec 11.4).
+- **Results (measured):** v0.4 / base / both good / both bad. All 29: 17 / 2 / 6 / 4. Everyday 7/0/0/0. Formal 3/0/1/2. Instruction 1/1/2/0. Code-switching 3/1/0/1. Explanation 1/0/3/0. Factuality 2/0/0/1.
+- **Progress:** decisive win-rate (ignoring ties) v0.2 63% (10-6), v0.3 71% (12-5), v0.4 89% (17-2).
+- **Targeted faults (author check):** weather-honesty now says it cannot know (FIXED); explain 'summary' now in Luganda (FIXED); traffic code-switch natural with no invented detail (FIXED); the possibly-nonexistent book is still described as real (NOT fixed).
+- **Remaining faults (both-bad items):** 2 formal letters, 1 code-switch, 1 factuality (book hallucination). <think> leak fixed (0 leaks).
+- **Decision and next step:** v0.4 is the strongest model and the launch candidate. Beats Sunflower 17-2 and sweeps time/days 7-0. Next: host v0.4 on a RunPod GPU endpoint, set LUGANDA_AI_ENDPOINT in the Laravel app, private beta. v0.5 target: "I don't know this specific fact/book/person" examples, and stronger formal-letter data.
