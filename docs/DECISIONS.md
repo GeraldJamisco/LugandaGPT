@@ -548,3 +548,17 @@ Rules:
 **Consequences:** The traditional hour-name layer now covers the full 24 hours, still comprehension-only and lightly weighted; U1 tests understanding with fresh sentence frames. No training run is authorized here; the next run remains under the budget gate (D-021).
 
 **Status:** Accepted.
+
+## D-031: Lubaale (deity-based) day-names added as held, context-aware comprehension
+
+**Date:** 2026-11-18
+
+**Decision:** The 7 Buganda deity-based day-names (Kazooba = Monday, Walumbe = Tuesday, Mukasa = Wednesday, Kiwanuka = Thursday, Nagawonye = Friday, Wamunyi = Saturday, Wangu = Sunday), verified by the Project Director, are added as a **light, comprehension-only, context-aware** layer. Because several (Mukasa, Kiwanuka, Walumbe) are also deities and very common personal names, they are taught **only as explicit cultural knowledge** ("in the old deity-based day naming, Mukasa = Wednesday"), never as a trigger that reads any mention of the name as a day. Everyday output stays the trained day names (Mmande, Lwokubiri…). The image's everyday spellings (double-o "olwookubiri") were **not** used — our trained forms kept.
+
+**What changed:** Canonical `data/understanding/lubaale-days-verified.csv`. New source `data/synthetic/lubaale-days-comprehension.jsonl` (7 items, tag `lubaale_days_comprehension`, draft wording pending native review). `build.py`: `lubaale_days()` loader added. Draft `train-v0.5` now 5,525 rows.
+
+**Open item:** existing day-name data mixes "Lwa-" (Lwakubiri) and "Lwo-" (Lwokubiri) spellings; the group needs to pick one canonical form, then normalize across the data. The lubaale mapping uses the "Lwo-" form pending that decision.
+
+**Consequences:** comprehension-only and lightly weighted; U1 tests with fresh frames. No training run authorized here; next run under D-021.
+
+**Status:** Accepted.
