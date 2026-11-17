@@ -571,7 +571,7 @@ Rules:
 
 **What changed:** Canonical `data/understanding/months-traditional-verified.csv`. New source `data/synthetic/months-comprehension.jsonl` (22 items: 12 name-maps + 10 origin explanations, tag `months_comprehension`, draft wording pending native review). `build.py`: `months()` loader. Draft `train-v0.5` now 5,547 rows.
 
-**Open items:** (1) Origin-meanings for **August (Muwakanya)** and **October (Mukulukusa bitungotungo)** are TBD. (2) The standard/everyday **borrowed** month names (Janwali … Desemba) are not yet a verified set — they appear only in unverified SALT; an authoritative standard list from the group is still needed for the model's everyday month output.
+**Open items:** (1) Origin-meanings for **August (Muwakanya)** and **October (Mukulukusa bitungotungo)** are TBD. (2) The standard/everyday **borrowed** month names (Janwali … Desemba) are not yet verified. Per the Project Director: first see how **Sunflower itself** lists them (via the diagnostic probe), use that as the starting point, then have the group verify/correct later — rather than authoring a list now.
 
 **Consequences:** comprehension/knowledge, lightly weighted; borrowed names remain everyday output once verified; U1 can test month understanding and origins. No training run authorized here; next run under D-021.
 
