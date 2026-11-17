@@ -557,7 +557,7 @@ Rules:
 
 **What changed:** Canonical `data/understanding/lubaale-days-verified.csv`. New source `data/synthetic/lubaale-days-comprehension.jsonl` (7 items, tag `lubaale_days_comprehension`, draft wording pending native review). `build.py`: `lubaale_days()` loader added. Draft `train-v0.5` now 5,525 rows.
 
-**Open item:** existing day-name data mixes "Lwa-" (Lwakubiri) and "Lwo-" (Lwokubiri) spellings; the group needs to pick one canonical form, then normalize across the data. The lubaale mapping uses the "Lwo-" form pending that decision.
+**Note on Lwa-/Lwo-:** the Project Director confirms both "Lwa-" (Lwakubiri) and "Lwo-" (Lwokubiri) forms are correct, used in different perspectives/contexts — **not** an inconsistency to normalize. Both are kept. The lubaale mapping uses the "Lwo-" form, which is valid.
 
 **Consequences:** comprehension-only and lightly weighted; U1 tests with fresh frames. No training run authorized here; next run under D-021.
 

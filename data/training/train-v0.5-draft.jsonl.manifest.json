@@ -1,7 +1,7 @@
 {
  "file": "train-v0.5-draft.jsonl",
- "sha256": "165b38bc94e35043d0c27836e16d78323fb26e2fc2c28b69832beb69781176c9",
- "rows": 5504,
+ "sha256": "fea37b272567f5b68fbea96fa2b254c036d023aa88f6d1cc091a9065e0fcc8d8",
+ "rows": 5525,
  "unique_time_days": 66,
  "unique_native_situations": 201,
  "salt_rows": 4000,
@@ -10,7 +10,8 @@
  "max_salt": 4000,
  "unique_time_frames": 44,
  "repeat_frames": 2,
- "unique_trad_hours": 12,
+ "unique_trad_hours": 26,
+ "unique_lubaale_days": 7,
  "salt_to_english": true,
  "salt_corrected": 4,
  "salt_dropped": 1,
@@ -19,7 +20,9 @@
   "D-022",
   "D-023",
   "D-024",
-  "D-029"
+  "D-029",
+  "D-030",
+  "D-031"
  ],
  "released_D029": [
   "8:00am",
@@ -30,6 +33,7 @@
  ],
  "excluded": [
   "salt dev/test",
-  "wikipedia"
+  "wikipedia",
+  "held-out day facts"
  ]
 }
