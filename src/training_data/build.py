@@ -13,7 +13,7 @@ from pathlib import Path
 
 from rule_data.normalize import normalize
 
-HELDOUT_PATTERN = re.compile(r"\b(8:00am|9:00am|10:00am|1:00pm|2:00pm)\b")
+HELDOUT_PATTERN = re.compile(r"(?!x)x")  # D-029: clock hours 8,9,10am,1,2pm released into training; guard matches nothing
 
 
 def _msg(id_, source, user, assistant):
@@ -42,6 +42,14 @@ def time_frames(path):
     if not Path(path).exists():
         return []
     return [_msg(r["id"], "rule_time_frames", r["question"], r["answer"])
+            for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())]
+
+
+def trad_hours(path):
+    """Archaic/intellectual traditional hour-names (e.g. Ggandaalo=2pm). Comprehension-only, light weight (D-029)."""
+    if not Path(path).exists():
+        return []
+    return [_msg(r["id"], "trad_hours_comprehension", r["question"], r["answer"])
             for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())]
 
 
@@ -81,7 +89,8 @@ def build(root, out_path, repeat_rule=1, repeat_native=1, max_salt=None, salt_to
     s, nfix, ndrop = salt(root / "data/external/clean/salt-luganda-train.jsonl",
                           root / "data/external/outside-check-Group-1-2026-11-04.csv", max_salt=max_salt, to_english=salt_to_english)
     fr = time_frames(root / "data/synthetic/time-frames-v0.1.jsonl")
-    rows = t * repeat_rule + n * repeat_native + fr * repeat_frames + s
+    th = trad_hours(root / "data/synthetic/trad-hours-comprehension.jsonl")
+    rows = t * repeat_rule + n * repeat_native + fr * repeat_frames + th + s
     for r in rows:
         text = " ".join(m["content"] for m in r["messages"])
         if HELDOUT_PATTERN.search(text):
@@ -95,9 +104,10 @@ def build(root, out_path, repeat_rule=1, repeat_native=1, max_salt=None, salt_to
     manifest = {"file": out_path.name, "sha256": digest, "rows": len(rows),
                 "unique_time_days": len(t), "unique_native_situations": len(n), "salt_rows": len(s),
                 "repeat_rule": repeat_rule, "repeat_native": repeat_native, "max_salt": max_salt,
-                "unique_time_frames": len(fr), "repeat_frames": repeat_frames, "salt_to_english": salt_to_english,
-                "salt_corrected": nfix, "salt_dropped": ndrop, "decisions": ["D-020", "D-022", "D-023", "D-024"],
-                "excluded": ["salt dev/test", "wikipedia", "held-out clock hours and day facts"]}
+                "unique_time_frames": len(fr), "repeat_frames": repeat_frames, "unique_trad_hours": len(th), "salt_to_english": salt_to_english,
+                "salt_corrected": nfix, "salt_dropped": ndrop, "decisions": ["D-020", "D-022", "D-023", "D-024", "D-029"],
+                "released_D029": ["8:00am", "9:00am", "10:00am", "1:00pm", "2:00pm"],
+                "excluded": ["salt dev/test", "wikipedia", "held-out day facts"]}
     Path(str(out_path) + ".manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     return manifest
 

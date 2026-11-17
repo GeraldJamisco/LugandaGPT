@@ -521,3 +521,18 @@ Rules:
 **Consequences:** A diagnostic probe runs first (base + v0.4) to map what each model already knows, so native collection of engero/enfumo and ebika/emiziro targets the gaps instead of re-teaching known material. U1 is then built from collected, verified items and frozen with a SHA-256 like P1 (D-027). Adding proverb/clan data to training and any new run remain under the existing budget gate (D-021). `docs/UNDERSTANDING-BENCHMARK.md` holds the U1 spec and grading rubric.
 
 **Status:** Accepted.
+
+## D-029: Release held-out clock hours; add traditional hour-names as light comprehension
+
+**Date:** 2026-11-18
+
+**Decision:** The Project Director sets three changes:
+1. **Retire the clock-hour hold-out (amends D-020).** The five held-out hours (8:00am, 9:00am, 10:00am, 1:00pm, 2:00pm) are released into training. The hold-out proved generalization across v0.2–v0.4 (everyday time went 7–0 for v0.4), and keeping it would weaken the everyday register that normal, downtown, and Gen-Z speakers use for *all* hours. **Held-out day facts remain excluded** — only the clock hours are released.
+2. **Add the 12 traditional daytime hour-names** (Maliiri = 7am … Kasenda bazaana = 6pm), verified by the Project Director, as a **light, comprehension-only** layer. The model should understand them on input and map to the standard form, but **never emit** them. Register note: these names are archaic / intellectual, hardly used in daily life; standard essaawa is everyday speech.
+3. **Test understanding (U1) with fresh sentence frames**, not held-out vocabulary — arbitrary names cannot be "understood" unseen, so the honesty check is novel context, not hidden words.
+
+**What changed:** `data/synthetic/time-days-all.csv` +10 released-hour rows (`RG-TIME-REL-*`). New source `data/synthetic/trad-hours-comprehension.jsonl` (12 items, tag `trad_hours_comprehension`). Verified canonical table `data/understanding/traditional-hours-verified.csv`. `build.py`: `HELDOUT_PATTERN` retired, `trad_hours()` added. `time_days.py`: `HOLDOUT_HOURS` emptied. Draft set `train-v0.5-draft.jsonl` (5,504 rows) builds clean.
+
+**Consequences:** From v0.5 onward the benchmark's separate "held-out hour" reporting (D-027) no longer applies — those hours are now trained. P1 results for v0.2–v0.4 stand as historical (tested with hours held out). Night-time traditional names to be added later the same way. No training run is authorized here; the next run remains under the budget gate (D-021).
+
+**Status:** Accepted.

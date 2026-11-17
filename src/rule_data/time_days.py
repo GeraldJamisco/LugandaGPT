@@ -23,7 +23,7 @@ def stating(day):
 
 # Hours kept out of generated training data so the benchmark can test the skill
 # on hours the model has not been taught (see docs/DECISIONS.md D-020).
-HOLDOUT_HOURS = frozenset({8, 9, 10, 13, 14})
+HOLDOUT_HOURS = frozenset()  # D-029: clock-hour hold-out retired; 8,9,10,13,14 released into training
 HOLDOUT_DAY_FACTS = frozenset({("tomorrow", "Lwokubiri"), ("next", "Lwokuna"), ("yesterday", "Lwokutaano")})
 
 
