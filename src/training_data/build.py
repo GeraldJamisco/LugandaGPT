@@ -61,6 +61,14 @@ def lubaale_days(path):
             for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())]
 
 
+def months(path):
+    """Traditional Luganda month names + origins (e.g. Museenene=November). Comprehension/knowledge, light (D-032)."""
+    if not Path(path).exists():
+        return []
+    return [_msg(r["id"], "months_comprehension", r["question"], r["answer"])
+            for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())]
+
+
 def salt(train_path, check_csv, seed=7, max_salt=None, to_english=True):
     fixes, drops = {}, set()
     for r in csv.DictReader(open(check_csv, encoding="utf-8-sig")):
@@ -99,7 +107,8 @@ def build(root, out_path, repeat_rule=1, repeat_native=1, max_salt=None, salt_to
     fr = time_frames(root / "data/synthetic/time-frames-v0.1.jsonl")
     th = trad_hours(root / "data/synthetic/trad-hours-comprehension.jsonl")
     ld = lubaale_days(root / "data/synthetic/lubaale-days-comprehension.jsonl")
-    rows = t * repeat_rule + n * repeat_native + fr * repeat_frames + th + ld + s
+    mo = months(root / "data/synthetic/months-comprehension.jsonl")
+    rows = t * repeat_rule + n * repeat_native + fr * repeat_frames + th + ld + mo + s
     for r in rows:
         text = " ".join(m["content"] for m in r["messages"])
         if HELDOUT_PATTERN.search(text):
@@ -113,8 +122,8 @@ def build(root, out_path, repeat_rule=1, repeat_native=1, max_salt=None, salt_to
     manifest = {"file": out_path.name, "sha256": digest, "rows": len(rows),
                 "unique_time_days": len(t), "unique_native_situations": len(n), "salt_rows": len(s),
                 "repeat_rule": repeat_rule, "repeat_native": repeat_native, "max_salt": max_salt,
-                "unique_time_frames": len(fr), "repeat_frames": repeat_frames, "unique_trad_hours": len(th), "unique_lubaale_days": len(ld), "salt_to_english": salt_to_english,
-                "salt_corrected": nfix, "salt_dropped": ndrop, "decisions": ["D-020", "D-022", "D-023", "D-024", "D-029", "D-030", "D-031"],
+                "unique_time_frames": len(fr), "repeat_frames": repeat_frames, "unique_trad_hours": len(th), "unique_lubaale_days": len(ld), "unique_months": len(mo), "salt_to_english": salt_to_english,
+                "salt_corrected": nfix, "salt_dropped": ndrop, "decisions": ["D-020", "D-022", "D-023", "D-024", "D-029", "D-030", "D-031", "D-032"],
                 "released_D029": ["8:00am", "9:00am", "10:00am", "1:00pm", "2:00pm"],
                 "excluded": ["salt dev/test", "wikipedia", "held-out day facts"]}
     Path(str(out_path) + ".manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")

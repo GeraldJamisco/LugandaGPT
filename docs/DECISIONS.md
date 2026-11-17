@@ -562,3 +562,17 @@ Rules:
 **Consequences:** comprehension-only and lightly weighted; U1 tests with fresh frames. No training run authorized here; next run under D-021.
 
 **Status:** Accepted.
+
+## D-032: Traditional Luganda month names added (held comprehension + cultural-knowledge resource)
+
+**Date:** 2026-11-18
+
+**Decision:** The 12 traditional Luganda month names with their origin-meanings (Gatonnya = January … Ntenvu = December), verified by the Project Director, are added as a light held layer that is **both** (a) a comprehension-only name mapping (traditional name ↔ English month; the borrowed everyday names stay the model's output) **and** (b) a **cultural-knowledge resource** — the model can explain *why* a month is named so (e.g. Museenene = November, grasshopper/nsenene season; Kafuumuulampawu = April, termites swarm). Unlike the deity day-names, these names are descriptive/seasonal, not arbitrary. October recorded as two words: **"Mukulukusa bitungotungo"**.
+
+**What changed:** Canonical `data/understanding/months-traditional-verified.csv`. New source `data/synthetic/months-comprehension.jsonl` (22 items: 12 name-maps + 10 origin explanations, tag `months_comprehension`, draft wording pending native review). `build.py`: `months()` loader. Draft `train-v0.5` now 5,547 rows.
+
+**Open items:** (1) Origin-meanings for **August (Muwakanya)** and **October (Mukulukusa bitungotungo)** are TBD. (2) The standard/everyday **borrowed** month names (Janwali … Desemba) are not yet a verified set — they appear only in unverified SALT; an authoritative standard list from the group is still needed for the model's everyday month output.
+
+**Consequences:** comprehension/knowledge, lightly weighted; borrowed names remain everyday output once verified; U1 can test month understanding and origins. No training run authorized here; next run under D-021.
+
+**Status:** Accepted.
