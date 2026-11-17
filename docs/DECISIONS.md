@@ -536,3 +536,15 @@ Rules:
 **Consequences:** From v0.5 onward the benchmark's separate "held-out hour" reporting (D-027) no longer applies — those hours are now trained. P1 results for v0.2–v0.4 stand as historical (tested with hours held out). Night-time traditional names to be added later the same way. No training run is authorized here; the next run remains under the budget gate (D-021).
 
 **Status:** Accepted.
+
+## D-030: Night traditional hour-names added (completes the 24-hour traditional layer)
+
+**Date:** 2026-11-18
+
+**Decision:** The Project Director provides and verifies the night traditional hour-names (*Essaawa ez'ekiro*), added the same light, comprehension-only way as the daytime set (D-029): understood on input, mapped to the standard form, never emitted. The 12 night hours (7:00pm–6:00am) are recorded, with two names kept as accepted alternatives — midnight: **Kisisimuko eky'okubiri / ttumbi**; 6:00am: **Mmambya / Busaasaana**. Correction confirmed: midnight is **Kisisimuko** (not "Kisimuko").
+
+**What changed:** Night canonical table `data/understanding/traditional-hours-night-verified.csv`. `data/synthetic/trad-hours-comprehension.jsonl` regenerated to **26 items** (12 day + 12 night + 2 alternatives). No standard night hours were missing — all were already in `time-days-all.csv` with verified forms (note: 7–8pm use "kawungeezi", not "ez'ekiro"), so the standard forms came from our data, not assumption. No code change; the build picks up the expanded source. Draft `train-v0.5` now 5,518 rows, `trad_hours` = 26.
+
+**Consequences:** The traditional hour-name layer now covers the full 24 hours, still comprehension-only and lightly weighted; U1 tests understanding with fresh sentence frames. No training run is authorized here; the next run remains under the budget gate (D-021).
+
+**Status:** Accepted.
