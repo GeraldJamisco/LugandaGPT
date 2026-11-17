@@ -505,3 +505,19 @@ Rules:
 **Consequences:** P1 items do not change. Any change makes a new set with a new hash. Blind comparisons on P1 are reported as pilot evidence with item counts per category, with no overall score (spec 11.4). Items whose clock phrase appears in training data are reported separately. An approved version 1.0 remains future work.
 
 **Status:** Accepted.
+
+## D-028: Evaluation shifts to absolute gold-standard scoring; Understanding benchmark "U1"
+
+**Date:** 2026-11-18
+
+**Decision:** The Project Director sets a new evaluation direction, in addition to the preference comparison (D-025):
+1. **Absolute scoring.** Progress is measured against a frozen gold-standard test whose items have native-verified correct answers. Each model version gets a real score (X of N), and progress is our own trajectory across versions. The blind preference-vs-Sunflower comparison (P1) continues as supporting evidence but is no longer the primary measure. Sunflower is kept only as one reference line on the same scale (a floor); D-001 still holds (we must beat base).
+2. **New benchmark "U1" (Understanding, pilot 1)** measures comprehension of authentic Ugandan communication, distinct from generation quality. Axes: reading comprehension; proverbs & idioms (engero/enfumo); indirect/pragmatic meaning; greetings & social protocol; Luglish comprehension; cultural references (ebika/emiziro and other).
+3. **Held-out rule (extends D-020).** Collected proverbs and cultural facts are split: most into training, a held-out slice into U1 that never enters training. Proverbs are tested on unseen items (explain/apply) to measure understanding, not memorization. Clan/totem facts test recall accuracy plus honest "I'm not sure" when unknown.
+4. **Native-verified keys only.** The native group (GROUP-1) authors or verifies every U1 answer. Claude may draft candidate prompts, but no answer counts until native-verified, and no model is ever scored against an unverified key.
+
+**Rationale:** "Better than Sunflower" proves the fine-tune works but cannot say how good we actually are. An absolute, native-verified score tells us — and the board — how far we have come and in which specific abilities, and gives a defensible number ("understands X% of authentic Ugandan-communication items, up from last version").
+
+**Consequences:** A diagnostic probe runs first (base + v0.4) to map what each model already knows, so native collection of engero/enfumo and ebika/emiziro targets the gaps instead of re-teaching known material. U1 is then built from collected, verified items and frozen with a SHA-256 like P1 (D-027). Adding proverb/clan data to training and any new run remain under the existing budget gate (D-021). `docs/UNDERSTANDING-BENCHMARK.md` holds the U1 spec and grading rubric.
+
+**Status:** Accepted.
