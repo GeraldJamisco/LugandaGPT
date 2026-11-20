@@ -576,3 +576,18 @@ Rules:
 **Consequences:** comprehension/knowledge, lightly weighted; borrowed names remain everyday output once verified; U1 can test month understanding and origins. No training run authorized here; next run under D-021.
 
 **Status:** Accepted.
+
+## D-033: Proverbs (engero) ingested — completion training + 40-proverb U1 held-out
+
+**Date:** 2026-11-20
+
+**Decision:**
+- **Corpus ingested.** `data/engero.txt` → 2,018 proverbs (sections A–M; the N–Z half is not available to us yet). Parsed to `data/understanding/engero-pool.jsonl`.
+- **Structure confirmed by the Project Director:** the colon separates the proverb's two parts (cue : **completion**) — the part after the colon is the completion, **not** a meaning. Parentheticals are topic tags.
+- **Completion training signal:** 1,773 "complete the proverb" pairs (cue → full proverb), `data/synthetic/engero-completion-train-draft.jsonl`, draft pending a native spot-check. Teaches the model the *real* proverbs (cuts fabrication of fake ones); needs no meanings.
+- **U1 held-out:** 40 proverbs (random spread across A–M, seed 11), never trained, `data/understanding/u1-engero-heldout.jsonl`. Used for (a) a completion-recall check and (b) an **explain** understanding test graded against gold meanings.
+- **Meanings:** authored only for the 40 U1 proverbs (plus any training subset later), via **Sunflower/v0.4 draft → native group correction** (editing is faster than authoring). Never shipped unverified; never fabricated.
+
+**Consequences:** completion pairs + the 40 corrected meanings fold into the v0.5 build once the clans (ebika/emiziro, pending) and the meanings are in. No training run authorized here; next run under D-021.
+
+**Status:** Accepted.
