@@ -591,3 +591,17 @@ Rules:
 **Consequences:** completion pairs + the 40 corrected meanings fold into the v0.5 build once the clans (ebika/emiziro, pending) and the meanings are in. No training run authorized here; next run under D-021.
 
 **Status:** Accepted.
+
+## D-034: Buganda clans added to v0.5 (verified facts; held comprehension + honesty)
+
+**Date:** 2026-11-21
+
+**Decision:** The Project Director verified the compiled candidate clan list (`data/understanding/clans-verified.csv` — from Wikipedia "Clans of Baganda", 57 clans, primary totems for 52). Added as a light held comprehension/knowledge layer: **48 clan→totem Q&A items + 1 honesty item** ("don't invent a clan/totem you're unsure of"). It goes into **v0.5** — the next, not-yet-run training; no separate v0.6 is needed since v0.5 was never trained, so the next run bundles calendar + proverbs + clans.
+
+**What changed:** `data/understanding/clans-verified.csv`; new source `data/synthetic/clans-comprehension.jsonl` (49 items, tag `clans_comprehension`, **Luganda wording draft pending native spot-check**); `build.py`: `clans()` loader. Draft `train-v0.5` now 5,596 rows.
+
+**Open items:** (1) Luganda sentence wording is a draft — needs a native spot-check/correction before the real train (the question frame, and whether answers keep the English glosses or go pure Luganda). (2) 5 clans still lack a primary totem; akabbiro (secondary totems) and full roles not yet included — later enrichment. (3) Clan count to settle (52 traditional / 46 official / 57 documented).
+
+**Consequences:** comprehension/knowledge, lightly weighted; strengthens the "real clans only / don't invent" honesty signal. Folds into the v0.5 train once wording is confirmed. No training run authorized here; next run under D-021.
+
+**Status:** Accepted.

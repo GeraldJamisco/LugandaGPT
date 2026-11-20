@@ -14,6 +14,8 @@ from pathlib import Path
 from rule_data.normalize import normalize
 
 HELDOUT_PATTERN = re.compile(r"(?!x)x")  # D-029: clock hours 8,9,10am,1,2pm released into training; guard matches nothing
+# Guard: no stray non-Luganda scripts in training rows (CJK, kana, Hangul, Cyrillic, fullwidth). Luganda uses Latin incl. "ŋ".
+STRAY_SCRIPT = re.compile(r"[\u0400-\u04ff\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uff00-\uffef]")
 
 
 def _msg(id_, source, user, assistant):
@@ -69,6 +71,14 @@ def months(path):
             for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())]
 
 
+def clans(path):
+    """Buganda clan->totem knowledge (verified) + honesty. Comprehension, light (D-034)."""
+    if not Path(path).exists():
+        return []
+    return [_msg(r["id"], "clans_comprehension", r["question"], r["answer"])
+            for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())]
+
+
 def salt(train_path, check_csv, seed=7, max_salt=None, to_english=True):
     fixes, drops = {}, set()
     for r in csv.DictReader(open(check_csv, encoding="utf-8-sig")):
@@ -108,11 +118,14 @@ def build(root, out_path, repeat_rule=1, repeat_native=1, max_salt=None, salt_to
     th = trad_hours(root / "data/synthetic/trad-hours-comprehension.jsonl")
     ld = lubaale_days(root / "data/synthetic/lubaale-days-comprehension.jsonl")
     mo = months(root / "data/synthetic/months-comprehension.jsonl")
-    rows = t * repeat_rule + n * repeat_native + fr * repeat_frames + th + ld + mo + s
+    cl = clans(root / "data/synthetic/clans-comprehension.jsonl")
+    rows = t * repeat_rule + n * repeat_native + fr * repeat_frames + th + ld + mo + cl + s
     for r in rows:
         text = " ".join(m["content"] for m in r["messages"])
         if HELDOUT_PATTERN.search(text):
             raise ValueError("held-out hour in training row " + r["id"])
+        if STRAY_SCRIPT.search(text):
+            raise ValueError("stray non-Luganda script (CJK/Cyrillic/etc.) in training row " + r["id"])
     random.Random(1).shuffle(rows)
     out_path = Path(out_path)
     with open(out_path, "w", encoding="utf-8", newline="\n") as h:
@@ -122,8 +135,8 @@ def build(root, out_path, repeat_rule=1, repeat_native=1, max_salt=None, salt_to
     manifest = {"file": out_path.name, "sha256": digest, "rows": len(rows),
                 "unique_time_days": len(t), "unique_native_situations": len(n), "salt_rows": len(s),
                 "repeat_rule": repeat_rule, "repeat_native": repeat_native, "max_salt": max_salt,
-                "unique_time_frames": len(fr), "repeat_frames": repeat_frames, "unique_trad_hours": len(th), "unique_lubaale_days": len(ld), "unique_months": len(mo), "salt_to_english": salt_to_english,
-                "salt_corrected": nfix, "salt_dropped": ndrop, "decisions": ["D-020", "D-022", "D-023", "D-024", "D-029", "D-030", "D-031", "D-032"],
+                "unique_time_frames": len(fr), "repeat_frames": repeat_frames, "unique_trad_hours": len(th), "unique_lubaale_days": len(ld), "unique_months": len(mo), "unique_clans": len(cl), "salt_to_english": salt_to_english,
+                "salt_corrected": nfix, "salt_dropped": ndrop, "decisions": ["D-020", "D-022", "D-023", "D-024", "D-029", "D-030", "D-031", "D-032", "D-033", "D-034"],
                 "released_D029": ["8:00am", "9:00am", "10:00am", "1:00pm", "2:00pm"],
                 "excluded": ["salt dev/test", "wikipedia", "held-out day facts"]}
     Path(str(out_path) + ".manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
