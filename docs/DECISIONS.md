@@ -610,9 +610,9 @@ Rules:
 
 **Date:** 2026-11-21
 
-**Decision:** The v0.5 supervised fine-tuning set is frozen: `data/training/train-v0.5.jsonl`, **5,596 rows**, SHA-256 `9046ab0642df874ea65be7bf2df802a12a5471ab183fe573ff76ee9b3b935a34`.
+**Decision:** The v0.5 supervised fine-tuning set is frozen: `data/training/train-v0.5.jsonl`, **7,369 rows**, SHA-256 `6563ad54ac3a1e91d5d7f21b63ca3bfe7141df57f8c934c1b186f4767c474289`.
 
-**Composition:** time_days 66 (×3), native situations 201 (×6), time_frames 44 (×2), trad_hours 26, lubaale_days 7, months 22, clans 49, SALT-train 4,000. New since v0.4: released clock hours, the full traditional-time / deity-day / traditional-month cultural layers, and the 48 verified Buganda clans — all comprehension-only and native-frame-confirmed. (Proverb completion pairs are staged separately and not yet in this set; they fold in next build once spot-checked at scale.)
+**Composition:** time_days 66 (×3), native situations 201 (×6), time_frames 44 (×2), trad_hours 26, lubaale_days 7, months 22, clans 49, engero (proverb completion) 1,773, SALT-train 4,000. New since v0.4: released clock hours, the full traditional-time / deity-day / traditional-month cultural layers, and the 48 verified Buganda clans — all comprehension-only and native-frame-confirmed. Proverb completion pairs (1,773, cue->full proverb from the verified engero.txt; the 40 U1 proverbs excluded) ARE included.
 
 **Guards passed:** STRAY_SCRIPT (no CJK/Cyrillic/etc.) and the released-hour check. **Held out of training:** SALT dev/test, Wikipedia, held-out day facts, and the 40 U1 proverbs.
 

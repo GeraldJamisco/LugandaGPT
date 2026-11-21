@@ -71,6 +71,14 @@ def months(path):
             for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())]
 
 
+def engero(path):
+    """Proverb completion: cue -> full proverb (from verified engero.txt). D-033."""
+    if not Path(path).exists():
+        return []
+    return [_msg(r["id"], "engero_completion", r["question"], r["answer"])
+            for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())]
+
+
 def clans(path):
     """Buganda clan->totem knowledge (verified) + honesty. Comprehension, light (D-034)."""
     if not Path(path).exists():
@@ -119,7 +127,8 @@ def build(root, out_path, repeat_rule=1, repeat_native=1, max_salt=None, salt_to
     ld = lubaale_days(root / "data/synthetic/lubaale-days-comprehension.jsonl")
     mo = months(root / "data/synthetic/months-comprehension.jsonl")
     cl = clans(root / "data/synthetic/clans-comprehension.jsonl")
-    rows = t * repeat_rule + n * repeat_native + fr * repeat_frames + th + ld + mo + cl + s
+    eng = engero(root / "data/synthetic/engero-completion-train-draft.jsonl")
+    rows = t * repeat_rule + n * repeat_native + fr * repeat_frames + th + ld + mo + cl + eng + s
     for r in rows:
         text = " ".join(m["content"] for m in r["messages"])
         if HELDOUT_PATTERN.search(text):
@@ -135,7 +144,7 @@ def build(root, out_path, repeat_rule=1, repeat_native=1, max_salt=None, salt_to
     manifest = {"file": out_path.name, "sha256": digest, "rows": len(rows),
                 "unique_time_days": len(t), "unique_native_situations": len(n), "salt_rows": len(s),
                 "repeat_rule": repeat_rule, "repeat_native": repeat_native, "max_salt": max_salt,
-                "unique_time_frames": len(fr), "repeat_frames": repeat_frames, "unique_trad_hours": len(th), "unique_lubaale_days": len(ld), "unique_months": len(mo), "unique_clans": len(cl), "salt_to_english": salt_to_english,
+                "unique_time_frames": len(fr), "repeat_frames": repeat_frames, "unique_trad_hours": len(th), "unique_lubaale_days": len(ld), "unique_months": len(mo), "unique_clans": len(cl), "unique_engero": len(eng), "salt_to_english": salt_to_english,
                 "salt_corrected": nfix, "salt_dropped": ndrop, "decisions": ["D-020", "D-022", "D-023", "D-024", "D-029", "D-030", "D-031", "D-032", "D-033", "D-034"],
                 "released_D029": ["8:00am", "9:00am", "10:00am", "1:00pm", "2:00pm"],
                 "excluded": ["salt dev/test", "wikipedia", "held-out day facts"]}
