@@ -605,3 +605,17 @@ Rules:
 **Consequences:** comprehension/knowledge, lightly weighted; strengthens the "real clans only / don't invent" honesty signal. Folds into the v0.5 train once wording is confirmed. No training run authorized here; next run under D-021.
 
 **Status:** Accepted.
+
+## D-035: v0.5 training set frozen
+
+**Date:** 2026-11-21
+
+**Decision:** The v0.5 supervised fine-tuning set is frozen: `data/training/train-v0.5.jsonl`, **5,596 rows**, SHA-256 `9046ab0642df874ea65be7bf2df802a12a5471ab183fe573ff76ee9b3b935a34`.
+
+**Composition:** time_days 66 (×3), native situations 201 (×6), time_frames 44 (×2), trad_hours 26, lubaale_days 7, months 22, clans 49, SALT-train 4,000. New since v0.4: released clock hours, the full traditional-time / deity-day / traditional-month cultural layers, and the 48 verified Buganda clans — all comprehension-only and native-frame-confirmed. (Proverb completion pairs are staged separately and not yet in this set; they fold in next build once spot-checked at scale.)
+
+**Guards passed:** STRAY_SCRIPT (no CJK/Cyrillic/etc.) and the released-hour check. **Held out of training:** SALT dev/test, Wikipedia, held-out day facts, and the 40 U1 proverbs.
+
+**Consequences:** Ready for the QLoRA training run on free Kaggle (per D-021 budget, D-025 approach). After training: generate answers and run a partial U1 (time/calendar + proverb completion); the full U1 explain-test awaits the 40 proverb meanings.
+
+**Status:** Accepted.
