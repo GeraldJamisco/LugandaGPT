@@ -600,7 +600,7 @@ Rules:
 
 **What changed:** `data/understanding/clans-verified.csv`; new source `data/synthetic/clans-comprehension.jsonl` (49 items, tag `clans_comprehension`, **Luganda wording draft pending native spot-check**); `build.py`: `clans()` loader. Draft `train-v0.5` now 5,596 rows.
 
-**Open items:** (1) Luganda sentence wording is a draft — needs a native spot-check/correction before the real train (the question frame, and whether answers keep the English glosses or go pure Luganda). (2) 5 clans still lack a primary totem; akabbiro (secondary totems) and full roles not yet included — later enrichment. (3) Clan count to settle (52 traditional / 46 official / 57 documented).
+**Open items:** (1) RESOLVED — Project Director confirmed the clan frame `Omuziro gw'ekika ky'e{Clan} gwe {totem}` and to keep the English gloss; all 48 regenerated accordingly. (2) 5 clans still lack a primary totem; akabbiro (secondary totems) and full roles not yet included — later enrichment. (3) Clan count to settle (52 traditional / 46 official / 57 documented).
 
 **Consequences:** comprehension/knowledge, lightly weighted; strengthens the "real clans only / don't invent" honesty signal. Folds into the v0.5 train once wording is confirmed. No training run authorized here; next run under D-021.
 

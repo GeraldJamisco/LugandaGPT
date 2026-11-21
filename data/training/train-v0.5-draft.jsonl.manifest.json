@@ -1,7 +1,7 @@
 {
  "file": "train-v0.5-draft.jsonl",
- "sha256": "e0e4e6f1ee46ba7e810fff9860ee4c4b202d0813189b7e3215a389647ee6d8ca",
- "rows": 5547,
+ "sha256": "1855b9c76056123078f03e79a8b24094209ba23b29d01e7f36d8015edfa592f3",
+ "rows": 5596,
  "unique_time_days": 66,
  "unique_native_situations": 201,
  "salt_rows": 4000,
@@ -13,6 +13,7 @@
  "unique_trad_hours": 26,
  "unique_lubaale_days": 7,
  "unique_months": 22,
+ "unique_clans": 49,
  "salt_to_english": true,
  "salt_corrected": 4,
  "salt_dropped": 1,
@@ -24,7 +25,9 @@
   "D-029",
   "D-030",
   "D-031",
-  "D-032"
+  "D-032",
+  "D-033",
+  "D-034"
  ],
  "released_D029": [
   "8:00am",

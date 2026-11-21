@@ -73,10 +73,10 @@ results accordingly.
 
 - **Project Director** (human owner): product direction, approval of major
   decisions, spending control, authorization of expensive experiments.
-- **ChatGPT**: architecture review, research planning, experimental design,
+- **Claude code**: architecture review, research planning, experimental design,
   interpretation of results, critical review.
 - **DeepSeek**: primary engineering agent, responsible for implementation,
-  debugging, tests, data-processing tools, and training infrastructure.
+  debugging, tests, data-processing tools, and training infrastructure. **on hold**
 - **Human Luganda Evaluators**: assessment of naturalness, grammar, meaning,
   cultural context, and usefulness.
 
