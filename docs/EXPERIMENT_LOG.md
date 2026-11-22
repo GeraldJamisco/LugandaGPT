@@ -304,3 +304,17 @@ appended in chronological order.
 - **Targeted faults (author check):** weather-honesty now says it cannot know (FIXED); explain 'summary' now in Luganda (FIXED); traffic code-switch natural with no invented detail (FIXED); the possibly-nonexistent book is still described as real (NOT fixed).
 - **Remaining faults (both-bad items):** 2 formal letters, 1 code-switch, 1 factuality (book hallucination). <think> leak fixed (0 leaks).
 - **Decision and next step:** v0.4 is the strongest model and the launch candidate. Beats Sunflower 17-2 and sweeps time/days 7-0. Next: host v0.4 on a RunPod GPU endpoint, set LUGANDA_AI_ENDPOINT in the Laravel app, private beta. v0.5 target: "I don't know this specific fact/book/person" examples, and stronger formal-letter data.
+
+---
+
+### EXP-2026-007 — Blind group comparison on P1 (base vs v0.5 adapter)
+
+- **Experiment ID:** EXP-2026-007
+- **Date:** 2026-11-22
+- **Dataset/model:** Pilot benchmark P1, 29 items (D-027). Adapter runs/sunflower-v0.5 (train-v0.5.jsonl, 7,369 rows; sha in D-035). Trained free on Kaggle 2×T4 bf16, ~8h45m, 1 epoch. Answers <think>-stripped (0 leaks), avg 167 chars.
+- **Budget:** $0 (free Kaggle).
+- **Procedure:** base answers (answers-base.jsonl) vs answers-v0.5.jsonl; benchmark.blind make seed 11; GROUP-1 scored blind 2026-11-22; tally vs key.
+- **Results (measured):** v0.5 / base / both good / both bad. All 29: 13 / 4 / 10 / 2. Everyday 5/0/2/0. Formal 4/1/1/0. Code-switching 3/1/1/0. Explanation 1/1/2/0. Instruction 0/1/3/0. Factuality 0/0/1/2.
+- **Progress (decisive win-rate vs base, ties excluded):** v0.2 63% (10-6), v0.3 71% (12-5), v0.4 89% (17-2), v0.5 76% (13-4).
+- **Interpretation:** v0.5 clearly beats base and has the fewest both-bad (2) of any version, but its decisive margin is narrower than v0.4's run, with more ties (10 both-good). NOT a head-to-head vs v0.4 (separate scoring sessions vs base). CRITICAL: P1 does not test v0.5's new capabilities (calendar, clans, proverbs) — the wrong benchmark to judge v0.5. Factuality/honesty remains the weak spot (0 wins, 2 both-bad).
+- **Next:** (1) direct v0.4-vs-v0.5 head-to-head on P1 to isolate whether originals held; (2) understanding eval of the new capabilities (adapter on GPU, diagnostic probe + U1), aligned with RunPod serving; (3) honesty/"I don't know" data for v0.6.
