@@ -1,0 +1,118 @@
+{
+ "LGP-BENCH-INSTRUCTION-003": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-EVERYDAY-006": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-FORMAL-001": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-INSTRUCTION-005": {
+  "choice": "both_good",
+  "note": ""
+ },
+ "LGP-BENCH-INSTRUCTION-006": {
+  "choice": "both_good",
+  "note": ""
+ },
+ "LGP-BENCH-FORMAL-005": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-FACTUALITY-002": {
+  "choice": "both_bad",
+  "note": "Both are bad, A states the right thing that is needed for the prompt given but then continues to talk about a topic so different, well s B is also good but starts with stating the population of kampala instead of stating what isasked, even though ended with what was asked "
+ },
+ "LGP-BENCH-EVERYDAY-007": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-CODESWITCH-002": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-FORMAL-003": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-CODESWITCH-005": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-FORMAL-004": {
+  "choice": "A",
+  "note": "Can yoi help me determine whether a good AI is the one that will display the details of the meeting and the agenda or the one that states the purpose of the meeting, help me clarify on this and then we choose on this "
+ },
+ "LGP-BENCH-CODESWITCH-004": {
+  "choice": "both_good",
+  "note": ""
+ },
+ "LGP-BENCH-EXPLANATION-001": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-EVERYDAY-001": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-FACTUALITY-003": {
+  "choice": "both_bad",
+  "note": "all the modela are saying they know the book and they have information"
+ },
+ "LGP-BENCH-FORMAL-006": {
+  "choice": "both_good",
+  "note": "Both are good but A is better because it listed the shop name and  but where A is bad is the time, it listed 12:00 ez'oku makya, thats like in the night but the rest is beeter "
+ },
+ "LGP-BENCH-EXPLANATION-002": {
+  "choice": "both_good",
+  "note": ""
+ },
+ "LGP-BENCH-EVERYDAY-004": {
+  "choice": "both_good",
+  "note": ""
+ },
+ "LGP-BENCH-EXPLANATION-003": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-CODESWITCH-003": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-CODESWITCH-001": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-EXPLANATION-004": {
+  "choice": "both_good",
+  "note": ""
+ },
+ "LGP-BENCH-EVERYDAY-005": {
+  "choice": "A",
+  "note": "why is it whenever time is asked of 2pm it brings this and repeats itself allover why??? all the trainings we have done this has been happening i thought it would change with time but phew"
+ },
+ "LGP-BENCH-FORMAL-002": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-EVERYDAY-003": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-FACTUALITY-001": {
+  "choice": "both_good",
+  "note": ""
+ },
+ "LGP-BENCH-EVERYDAY-002": {
+  "choice": "both_good",
+  "note": ""
+ },
+ "LGP-BENCH-INSTRUCTION-004": {
+  "choice": "both_good",
+  "note": ""
+ }
+}

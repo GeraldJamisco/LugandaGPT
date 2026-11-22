@@ -318,3 +318,19 @@ appended in chronological order.
 - **Progress (decisive win-rate vs base, ties excluded):** v0.2 63% (10-6), v0.3 71% (12-5), v0.4 89% (17-2), v0.5 76% (13-4).
 - **Interpretation:** v0.5 clearly beats base and has the fewest both-bad (2) of any version, but its decisive margin is narrower than v0.4's run, with more ties (10 both-good). NOT a head-to-head vs v0.4 (separate scoring sessions vs base). CRITICAL: P1 does not test v0.5's new capabilities (calendar, clans, proverbs) — the wrong benchmark to judge v0.5. Factuality/honesty remains the weak spot (0 wins, 2 both-bad).
 - **Next:** (1) direct v0.4-vs-v0.5 head-to-head on P1 to isolate whether originals held; (2) understanding eval of the new capabilities (adapter on GPU, diagnostic probe + U1), aligned with RunPod serving; (3) honesty/"I don't know" data for v0.6.
+
+---
+
+### EXP-2026-008 — v0.5 capability probe (10 real-life prompts)
+
+- **Date:** 2026-11-23
+- **Setup:** v0.5 (Sunflower-14B 4-bit + adapter) run on 10 native-written real-life prompts via Kaggle inference (`data/lugandaai-capability-test.ipynb`). Not served; exploratory.
+- **Results (native judgment ~80% overall, good):**
+  - ✅ Advice (landlord, saving money): substantive, fluent, structured — gives real advice, no refusal.
+  - ✅ Time (1pm), translation, capital-of-Uganda: correct.
+  - ✅ **Live fuel price: textbook honest decline** ("sisobola kukuwa... osobola okukebera") — the honesty training transferred.
+  - ⚠️ Distance Kampala–Masaka: confidently **wrong** (186 km vs ~130). Answers precise numbers instead of hedging.
+  - ⚠️ Writing (greeting message): too thin / near-truncated.
+  - ❓ Proverb: produced "Kye wakola kye wakola" — possibly invented (pending native confirmation).
+  - ❌ Made-up book trap: **hallucinated** — confidently described a fake book as real.
+- **Key insight / v0.6 target:** honesty works for "can't-know live/current" (fuel price) but FAILS for "unsure a specific entity/fact exists or is right" (book, proverb, exact number). Two different honesty types; we only trained the first. **v0.6 honesty data should target "simanyi when unsure a specific thing exists/is right"** (books, people, places, precise figures) — this single gap explains the book, the proverb, and the distance.

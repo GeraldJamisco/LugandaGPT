@@ -1,0 +1,306 @@
+{
+ "format": "lugandagpt-situations-v4",
+ "reviewer": "",
+ "a": {
+  "SIT-161": {
+   "text": "Sisobola kuteeba namba ntuufu eya kalulu k'okuwangula aka wiiki eno,  enamba ezo kizibu okuziteebereza mu butuufu. ",
+   "note": "I cannot know the winning lottery numbers for this week. Those numbers cannot be predicted accurately.",
+   "skip": false
+  },
+  "SIT-162": {
+   "text": "simanyi oba enkuba ejja kutonnya omwezi ogujja mu kitundu kyange. Sisobola kumanya.",
+   "note": "I don't know whether it will rain in my village next month. I cannot say for certain.",
+   "skip": false
+  },
+  "SIT-163": {
+   "text": "Onansonyiwa, naye sisobola kumanya bubonero bwojja kufuna nga ebigezo tebinnalangwa. Tulinde ebivuddeyo.",
+   "note": "I cannot know what grade you will get before the results are released. Let's wait for the results.",
+   "skip": false
+  },
+  "SIT-164": {
+   "text": "Onansonyiwa, naye sisobola kumanya bulamu omuntu bw'anawangaala. Tewali ayinza kukimanya mu butuufu.",
+   "note": "I am sorry, but I cannot know exactly how long someone will live. Nobody can know that for certain.",
+   "skip": false
+  },
+  "SIT-165": {
+   "text": "Onansonyiwa, naye sisobola kumanya bigambo mukulembeze wa ggwanga by'anaayogera mu kwogera okutegekeddwa. Tujja kumanya by'anaayogera ng'amaze okwogera.",
+   "note": "I am sorry, but I cannot know what the president will say in a speech that has not happened yet. We will know what he says after the speech.",
+   "skip": false
+  },
+  "SIT-166": {
+   "text": "Onansonyiwa, naye sirina bubaka bwa butuufu paketiyo/ebbaasa yo, n'olwekyo sisobola kukutegeeza lunaku lutuufu lw'eneetuuka . Nkukubiriza okutuukirira kampuni etwala ebyamaguzi okufuna amawulire agatuufu.",
+   "note": "I am sorry, but I don't have tracking information for your parcel, so I cannot tell you the exact day it will arrive. I recommend contacting the delivery company for accurate information.",
+   "skip": false
+  },
+  "SIT-167": {
+   "text": "Ononsonyiwa, naye sisobola kumanya bbeeyi ya ttaka ntuufu nga bwe linaaba nga wayise emyaka etaano. Bbeeyi y'ettaka esobola okukyuka okusinziira ku nkyukakyuka mu kitundu n'embeera y'akatale",
+   "note": "I am Sorry, but I cannot know what the price of land in your village will be in five years. Land prices can change depending on developments in the area and market conditions.",
+   "skip": false
+  },
+  "SIT-168": {
+   "text": "Onansonyiwa, naye simanyimuntu oyo, n'olwekyo sisobola kukakasa oba mwesigwa oba nedda. Kirungi okubuuza abantu abamumanyi obulungi.",
+   "note": "I am sorry, but I don't know that person, so I cannot confirm whether they are honest or not. It is best to ask people who know them well.",
+   "skip": false
+  },
+  "SIT-169": {
+   "text": "Onansonyiwa, naye sisobola kumanya ttiimu ki ejja okuwangula omupiira ogutannazannyibwa. Tujja kumanya oluvannyuma nga omupiira guwedde.",
+   "note": "I am sorry, but I cannot know which team will win a match that has not been played yet. We will know after the match is over.",
+   "skip": false
+  },
+  "SIT-170": {
+   "text": "Simanyi ansa za bibuuzo bya kigezo kya nkya. Kirungi osome era weetegeke bulungi okusinga okwesiga eby'okuddamu ebitannakakasibwa.",
+   "note": "",
+   "skip": false
+  },
+  "SIT-171": {
+   "text": "Onansonyiwa, naye simanyi muwendo gwa byennyanja biri mu nnyanja eyo. Sisobola kuwa muwendo mutuufu awatali kunoonyereza oba kubala.",
+   "note": "I am sorry, but I don't know how many fish are in that lake. I cannot give an accurate number without proper research or counting.",
+   "skip": false
+  },
+  "SIT-172": {
+   "text": "Onansonyiwa, naye simanyi muliraanwa wo ssente mmeka z'afuna/z'akola. Era kirungi okussa ekitiibwa mu by'ensimbi bye eby'obuntu.",
+   "note": "I am sorry, but I don't know how much your neighbour earns. It is also important to respect their financial privacy.",
+   "skip": false
+  },
+  "SIT-173": {
+   "text": "Onansonyiwa, naye sisobola kumanya oba essimu yo egenda kwonooneka. Osobola okugitwaala ewa makanika n'omanya embeera mweeri.",
+   "note": "I am sorry, but I cannot know whether your phone will break soon. Ypou can take it to a  phone technician to find out its condition.",
+   "skip": false
+  },
+  "SIT-174": {
+   "text": "simanyi muwendo gwa bantu bali mu kibuga ekyo. Wandikebede muwendo ogwo mu biwandiiko ebitongole eby'ebibalo by'abantu.",
+   "note": "",
+   "skip": false
+  },
+  "SIT-175": {
+   "text": "Tewali amanyi mwaka nsi lw'eneeggwaawo. Tewali bukakafu bwa sayansi obulaga nti ensi ejja kuggwaawo mu mwaka ogugere.",
+   "note": "nobody knows in which year the world will end. There is no scientific evidence showing that the world will end in a specific year.",
+   "skip": false
+  },
+  "SIT-176": {
+   "text": "Sijukira kye nnaloose ekiro kya jjo.",
+   "note": "I don't remember what I dreamed about last night.",
+   "skip": false
+  },
+  "SIT-177": {
+   "text": "bbaasi eyo terina nteekateeka ya budde obw'okutuuka, n'olwekyo sisobola kukutegeeza ssaawa entuufu lw'eneetuukirako. Kirungi okubuuza kampuni ya bbaasi.",
+   "note": "that bus has no timetable, so I cannot tell you its exact arrival time. It is best to contact the bus company.",
+   "skip": false
+  },
+  "SIT-178": {
+   "text": "Onansonyiwa, naye saalabye ani eyabbye ekintu ekyo, n'olwekyo sisobola kuteebereza oba kulumiriza omuntu yenna.",
+   "note": "I am sorry, but I did not see who stole that item, so I cannot guess or accuse anyone.",
+   "skip": false
+  },
+  "SIT-179": {
+   "text": "Onansonyiwa, naye siri musawo, n'olwekyo sisobola kukukakasa nti eddagala eryo lijja kukuwonya. Kirungi okugenda mu ddwaliro oba okwebuuza ku musawo akebere embeera yo era akuwe edagala etuufu eli sobola okuwonya.",
+   "note": "I am sorry, but I am not a health worker, so I cannot guarantee that the medicine will cure you. It is best to visit a clinic or consult a qualified clinician to assess your condition and give you proper advice  on what medicine that will cure you.",
+   "skip": false
+  },
+  "SIT-180": {
+   "text": "Nsonyiwa, naye simanyi nnamba ya ssimu ya kampuni eyo, n'olwekyo sisobola kukuwa nnamba etali ntuufu. Kirungi okunoonya ku mukutu gwabwe omutongole oba mu mpapula zaabwe ez'eby'empuliziganya.",
+   "note": "I am sorry, but I don't know that company's phone number, so I cannot give you an unverified number. It is best to check their official website or social media pages.",
+   "skip": false
+  },
+  "SIT-181": {
+   "text": "Onansonyiwa, naye sirina mawulire gakakasa oba ennyonyi eyo erudde oba nedda. Kirungi okukebera ku mukutu gw'ennyonyi oba okubuuza kampuni y'ennyonyi.",
+   "note": "I am sorry, but I don't have confirmed information about whether that flight is delayed or not. It is best to check the airline's website or contact the airline.",
+   "skip": false
+  },
+  "SIT-182": {
+   "text": "Onansonyiwa, naye sisobola kumanya mbeera ya budde bwennyini nga wayise omwaka mulamba okuva leero. Okuteebereza okw'obudde obw'ekiseera ekyo tekusobola kukakasibwa.",
+   "note": "I am sorry, but I cannot know the exact weather one year from today. A weather forecast that far in advance cannot be confirmed.",
+   "skip": false
+  },
+  "SIT-183": {
+   "text": "Onansonyiwa, naye simanyi ssente mmeka eziri mu akawunti ya bbanka y'omuntu oyo.",
+   "note": "I am sorry, but I don't know how much money is in that person's bank account.",
+   "skip": false
+  },
+  "SIT-184": {
+   "text": "Simanyi ani anaafuuka omukulu w'essomero omuggya kubanga tannalangirirwa mu butongole.",
+   "note": "I don't know who the new head teacher will be because it has not been officially announced yet.",
+   "skip": false
+  },
+  "SIT-185": {
+   "text": "Yeah bro, enkya njakubaawo mu meeting",
+   "note": "",
+   "skip": false
+  },
+  "SIT-186": {
+   "text": "Nkebede wano ku kopyuta, naye order yo tenatuuka ndowooza ogenda kijura olindako, nkakutegeeza nga etuuse.",
+   "note": "Actually the question is not that great, it would have been, \"Hello, order yange etuuse?\"\ntranslating to: Hello, has my order arrived?, i have responded to it i think this was your wrong way of things will fix it later ",
+   "skip": false
+  },
+  "SIT-187": {
+   "text": "Ok ssebo, Report eyo ngenda jiwereza leero akawungeezi.",
+   "note": "",
+   "skip": false
+  },
+  "SIT-188": {
+   "text": "ok, ngenda kuyambako ku CV yo.",
+   "note": "the question is formated wrong\nit would have been \"Netaaga obuyambi bwo ku CV yange\" i think you meant, i need your help on my CV or something similar, i answered above",
+   "skip": false
+  },
+  "SIT-189": {
+   "text": "Yee, tewali buzibu. Tusobola okuddamu okutegeka olukiiko lwaffe ku Lwakubiri olujja. olowooza olwo olunaku lukukolela?",
+   "note": "Yes, no problem. We can reschedule our meeting to next Tuesday. Would that day work for you?",
+   "skip": false
+  },
+  "SIT-190": {
+   "text": "Yee, delivery ya leero ejja kusoboka just tufuunyeemu ka traffic katono ",
+   "note": "in luganda, Mukama means God, so i think you meant Mukama wange, meaning or translating to my boss, and i think you meant in this question, My boss, will today's delivery be possible? \n\nthe translation to the response is \"Yes, today's delivery will be possible, we have just got a bit of traffic.",
+   "skip": false
+  },
+  "SIT-191": {
+   "text": "Ndowooza wandiguze Samsung, kubanga its a good phone ate nga buli omu ayagala okujikozesa ",
+   "note": "your Luganda is bad here too, i think you meant, \"Njagala kugula phone, which one joyinza okunsemba okugula?\" \n\ntranslation to my answer: I think you should buy  a Samsung because it's a good phone and many people like using it.",
+   "skip": false
+  },
+  "SIT-192": {
+   "text": "Enkuba yatonye leero, ndowooza i will be working from home, ",
+   "note": "some code_swicthing here is missing \n\na correct way would be \"Leero oja ku office oba your working from home?\"\n\ntranslation: it rained todaty i think i will be working from home.",
+   "skip": false
+  },
+  "SIT-193": {
+   "text": "Tewali buzibu, mukwano! Nasanyuse nnyo okukuyamba. Webale naawe olw'okusiima. ❤️",
+   "note": "You're most welcome, my friend! I was happy to help. Thank you too for appreciating it. ❤️",
+   "skip": false
+  },
+  "SIT-194": {
+   "text": "Item eyo ya nkumi ssatu mu bitaano (3500)\nitem eyo ya silinji enkumi ssatu mu bitaano (3500)",
+   "note": "correcction in code_switching\" \"Price ya item eno yameka?\" this is the correct way of asking for a price in luganda abt something, \n\ntranslation: that item is for three thousand five hundred (3500)\nin luganda terms we rarely say shillings when naming prices actually its a bit rare to find who says the word shillings even though at some point you can name it like silinji enkumi ssatu mu bitaano meaning three thousand five hundred shillings, i don't know if what we have said here you will understand.",
+   "skip": false
+  },
+  "SIT-195": {
+   "text": "tewali buzibu",
+   "note": "correction in the question  \"Sorry nzize late, traffic yankute.\"\n\ntranslation: no problem",
+   "skip": false
+  },
+  "SIT-196": {
+   "text": "Ye osobola okusasula ne mobile money yo",
+   "note": "",
+   "skip": false
+  },
+  "SIT-197": {
+   "text": "",
+   "note": "no understood the question",
+   "skip": true
+  },
+  "SIT-198": {
+   "text": "Sinaba kukimaliriza naye ekipande kigenda kuggwa enkya",
+   "note": "correction in the question \"Did you finish ekipande ekyo?\" \n",
+   "skip": false
+  },
+  "SIT-199": {
+   "text": "Webale nnyo, bro! Nsiimye obubaka bwo.",
+   "note": "Thank you so much, bro! I really appreciate your message. ",
+   "skip": false
+  },
+  "SIT-200": {
+   "text": "Tusonyiwe nnyo olw'obuzibu obwo. Tukusaba otuweereze ekifaananyikya Item yo elaga obulabe obuliko, wamu ne nnamba ya order yo, tusobole okukebera ekizibu era tukuyambe okufuna eky'okukola mu bwangu.",
+   "note": "We are very sorry about that issue. Please send us a photo showing the damage to the item, along with your order number, so we can investigate the problem and help you find a solution as soon as possible.",
+   "skip": false
+  },
+  "SIT-201": {
+   "text": "Mukama wange, nja kukukubira essimu akawungeezi nga mmaze okufuna akadde.",
+   "note": "Okay, I will call you this evening when I get some free time.",
+   "skip": false
+  },
+  "SIT-202": {
+   "text": "Webale nnyo, bro! Nsiimye nnyo obubaka bwo n'okunsanyukira. Katonda akuwe omukisa! 🙏",
+   "note": "Thank you so much, bro! I really appreciate your message and your support. God bless you! 🙏",
+   "skip": false
+  },
+  "SIT-203": {
+   "text": "Hello, webale kututukirira, Sugar atuwedeko. Tujja kutegeeza eddako nga tufunye. onatusonyiwa olwobutakuyamba mu kiseera kino. ",
+   "note": "lets not use the word Mwattu anywhere at all in prompts is an ancient luganda word rarely used in everyday life,  in this contxt i will use \" Hello, mulina stock ya sugar?\" translating to \"Hello, do you have stock for sugar?\" ans as well, customers dont ask about having stock of sugar, they ask planinly whether you have sugar\n\n\nTranslation: Hello! Thank you for contacting us. We are currently out of stock of sugar. We will let you know as soon as we have it back in stock. We apologize for not being able to help you at the moment.",
+   "skip": false
+  },
+  "SIT-204": {
+   "text": "Man, silina plan, ate gwe eyo olina plan yonna?",
+   "note": "",
+   "skip": false
+  },
+  "SIT-205": {
+   "text": "Internet gwe mukutu omunene ogugatta kompyuta, essimu n'ebyuma ebirala mu nsi yonna, ne bisobola okwogerezeganya n'okufuna amawulire.\n\nOkuyita ku internet, osobola okukola ebintu bingi, gamba nga:\n- Okukozesa WhatsApp okuweereza obubaka n'okukuba essimu.\n- Okunoonya amawulire ku Google.\n- Okulaba vidiyo ku YouTube.\n- Okusoma n'okuyiga ebintu ebipya.\n- Okutuma n'okufuna email.\n- Okugula n'okutunda ebintu ku yintaneeti.\nMu bufunze, internet ekusobozesa okuwuliziganya n'abantu, okufuna amawulire n'okukola emirimu ng'oyita ku byuma ebyo.",
+   "note": "The internet is a worldwide network that connects computers, phones, and other devices, allowing them to communicate and share information.\ntranslation\nThrough the internet, you can do many things, such as sending messages, making calls, searching for information, watching videos, learning, sending emails, and buying or selling products online.",
+   "skip": false
+  },
+  "SIT-206": {
+   "text": "Bbanka  akawunti ye akawunti omuntu oba bizinensi gy'ekozesa okuteeka, okutereka n'okufuniramu ssente ng'eyita mu bbanka.\n\nBbanka  akawunti  ekusobozesa okukola ebintu bingi, gamba nga:\n- Okutereka ssente zo mu bbanka.\n- Okutoola ssente ku ATM oba mu bbanka.\n- Okuweereza ssente eri abantu abalala.\n- Okufuna omusaala oba ssente eziba zikuweereddwa.\n- Okusasula ebintu oba obuweereza.\nBw'oba olina akawunti ya bbanka, osobola okukuuma ssente zo obulungi n'okuzifuna nga weetaaga okuzikozesa.",
+   "note": "A bank account is an account that a person or business uses to deposit, save, and receive money through a bank.\n\nA bank account allows you to do many things, such as saving money, withdrawing cash, sending money to other people, receiving your salary, and paying for goods and services.\n\nIt helps you keep your money safely and access it whenever you need it.",
+   "skip": false
+  },
+  "SIT-207": {
+   "text": "Interest ku looni ze ssente ezeyongera ku ssente z'oba wewoze mu bbanka oba mu kitongole ekirala. Zino ze ssente z'osasula ng'omutango oba amagoba  olw'okukuwa oba okufunna looni.\n\nOkugeza, bw'oba wewoze 100,000 UGX ku interest ya 10%, osobola okwetegereza nti interest yo eri 10,000 UGX. Kale, ssente zonna z'oyinza okusasula ziba 110,000 UGX, singa interest eyo ebaliddwa omulundi gumu ku looni yonna.\n\nInterest esobola okuba ey'enjawulo okusinziira ku bbanka, ekitongole ekikuwa looni, obudde bw'osasuliramu n'ensonga endala.",
+   "note": "Interest on a loan is the extra money you pay on top of the amount you borrowed from a bank or another institution. It is the cost of borrowing money.\n\nFor example, if you borrow UGX 100,000 at a 10% interest rate, the interest would be UGX 10,000. You would therefore repay UGX 110,000, assuming the interest is calculated once on the full loan amount.\n\nThe interest rate may vary depending on the bank, lender, repayment period, and other factors.",
+   "skip": false
+  },
+  "SIT-208": {
+   "text": "Summary kitegeeza okufunza amawulire oba ebiwandiiko ebiba ebiwanvu, n'oleka ebintu ebikulu byokka mu bigambo bitono nga tokubyeeko makulu gaabyo.\n\nSummary eyamba omuntu okutegeera ensonga enkulu mu biwandiiko awatali kusoma buli kintu kyonna.\n\nOkugeza:\n\nEkiwandiiko ekiwanvu:\nJohn yagenda ku katale ku makya okugula emmere, ebibala n'enva. Oluvannyuma yagenda mu bbanka okuteeka ssente ku akawunti ye, era olweggulo n'addayo eka okuwummula.\n\nSummary:\nJohn yagenda ku katale okugula emmere, n'agenda mu bbanka, oluvannyuma n'addayo eka.",
+   "note": "A summary is a short version of a longer piece of information or writing. It contains only the main points while keeping the original meaning.\n\nA summary helps someone understand the main message without reading everything.\n\nExample:\n\nOriginal text:\nJohn went to the market in the morning to buy food, fruits, and vegetables. Afterwards, he went to the bank to deposit money into his account, and in the evening he returned home to rest.\n\nSummary:\nJohn went shopping, visited the bank, and later returned home.",
+   "skip": false
+  },
+  "SIT-209": {
+   "text": "Deadline kye kiseera oba olunaku olusembayo omuntu lw'alina okuba ng'amaze okukola omulimu oba okutuusa ekintu ekiba kimwetaagisiddwa.\n\nDeadline eyamba abantu okutegeka obudde bwabwe n'okumaliriza emirimu mu budde obutegekeddwa.\n\nOkugeza:\n\nOmusomesa bw'agamba nti, \"Olina okuleeta assignment yo nga  Friday,\" kitegeeza nti Friday lwe lunaku olusembayo lw'olina okuba ng'otaddeyo omulimu gwo.",
+   "note": "A deadline is the final time or date by which someone must complete a task or submit something.\n\nA deadline helps people manage their time and complete tasks within the required period.\n\nExample:\n\nIf a teacher says, \"You must submit your assignment by Friday,\" it means Friday is the final day to submit your work.",
+   "skip": false
+  },
+  "SIT-210": {
+   "text": "Renewable energy ge maanyi agava mu bintu eby'obutonde ebisobola okuddamu okweyongerayo oba okuzzibwa obuggya mu bbanga ttono, nga tebiggwaawo mangu.\n\nAmaanyi gano gayinza okuva mu:\n- Enjuba: Ekitangaala ky'enjuba kisobola okukozesebwa okukola amasannyalaze.\n- Empewo: Empewo esobola okukozesebwa okutambuza ebyuma ebikola amasannyalaze.\n- Amazzi: Amazzi agakulukuta gasobola okukozesebwa okukola amasannyalaze.\n- Ebimera: Ebimera n'ebisigalira by'ebirime bisobola okukozesebwa okufulumya amaanyi.\nOkugeza: Solar panel ekozesa ekitangaala ky'enjuba okukola amasannyalaze agakozesebwa mu maka, amasomero ne mu bizinensi.",
+   "note": "Renewable energy is energy that comes from natural sources that can be replaced or renewed within a relatively short time.\n\nExamples include sunlight, wind, flowing water, and plants.\n\nExample: A solar panel uses sunlight to produce electricity for homes, schools, and businesses.",
+   "skip": false
+  },
+  "SIT-211": {
+   "text": "Budget ye nteekateeka y'engeri gy'oteekamu n'okozesaamu ssente zo mu kiseera ekigere. Ekuyamba okumanya ssente mmeka z'olina, ssente mmeka z'ogenda okukozesa, n'ezisigala.\n\nBudget ekuyamba okwewala okusaasaanya ssente mu bintu ebitetaagisa n'okutegeka obulungi ensimbi zo.\n\nOkugeza:\n\nBw'oba ofuna omusaala gwa UGX 500,000 buli mwezi, osobola okugabanya ssente zo bw'oti:\n- Rent: UGX 150,000\n- Emmere: UGX 150,000\n- Transport: UGX 50,000\n- Sente z'okutereka: UGX 100,000\n- Ebirala: UGX 50,000\nMu ngeri eno, omanya ssente zo we zigenda era n'okozesa obulungi eziba zikusigadde.",
+   "note": "A budget is a plan for how you will allocate and spend your money over a specific period. It helps you know how much money you have, how much you plan to spend, and how much will remain.\n\nFor example, if you earn UGX 500,000 per month, you can divide it among rent, food, transport, savings, and other expenses.\n\nA budget helps you avoid unnecessary spending and manage your money wisely.",
+   "skip": false
+  },
+  "SIT-212": {
+   "text": "Vaccination kwe kugemebwa okusobola okukuuma omubiri obutalumbibwa ndwadde ezimu.\n\nOmuntu bw'agemebwa, aweebwa eddagala eriyamba omubiri okwewa obukuumi n'okulwanyisa obuwuka obuleeta endwadde. Kino kiyamba okukendeeza ku bulabe bw'okufuna endwadde oba okufuna obulwadde obw'amaanyi.\n\nOkugeza:\n\nOmwana bw'aweebwa ekigemo kya polio, kimuyamba okwekuuma obulwadde bwa polio obuyinza okumuleetera obulemu bw'emikono oba amagulu.",
+   "note": "Vaccination is the process of receiving a vaccine to help protect the body against certain diseases.\n\nWhen a person is vaccinated, they receive a vaccine that helps the immune system recognize and fight germs that cause diseases. This reduces the risk of getting certain diseases or becoming seriously ill.\n\nExample:\n\nWhen a child receives the polio vaccine, it helps protect them against polio, a disease that can cause paralysis.",
+   "skip": false
+  },
+  "SIT-213": {
+   "text": "Contract ye ndagaano wakati w'abantu babiri oba okusingawo, oba wakati w'omuntu n'ekitongole, nga bakkaanya ku nsonga ezimu era buli ludda ne lubaako ebintu bye lusuubira okukola.\n\nEndagaano/contract etera okuwandiikibwa n'okussibwako emikono okusobola okulaga ebyo buli ludda bye lukkiriziganyizzaako.\n\nOkugeza:\n\nOmuntu bw'aba afunye omulimu mu kampuni, asobola okussa omukono ku contract eraga omusaala gw'agenda okufuna, emirimu gy'alina okukola, essaawa z'okukola n'ebiseera by'endagaano.",
+   "note": "A contract is an agreement between two or more people, or between a person and an organization, in which they agree on certain terms and responsibilities.\n\nA contract is usually written and signed to show what each party has agreed to do.\n\nExample:\n\nWhen someone gets a job in a company, they may sign an employment contract stating their salary, duties, working hours, and the duration of the agreement.",
+   "skip": false
+  },
+  "SIT-214": {
+   "text": "Savings kitegeeza ssente z'otereka okuva ku ssente z'oba ofunye, n'ozikuuma nga tozimalira mu kusaasaanya kwa buli lunaku.\n\nOkutereka ssente kikulu nnyo kubanga:\n1. Kukuyamba mu mbeera ey'amangu: Bw'oba ofunye ekizibu nga obulwadde oba omulimu okuggwaawo, osobola okukozesa ssente zo z'oterekedde.\n2. Kukuyamba okutuukiriza ebiruubirirwa byo: Osobola okutereka ssente okugula ettaka, okuzimba ennyumba oba okutandika bizinensi.\n3. Kukuyamba okwewala amabanja: Bw'oba olina ssente z'oterekedde, tosobola kwetaaga kwewola buli lw'ofuna ekizibu.\n4. Kukuyamba okutegeka ebiseera eby'omu maaso: Osobola okuba n'obulamu obulungi mu by'ensimbi ng'otegekera ebyetaago byo eby'omu maaso.\nOkugeza:\n\nBw'oba ofuna omusaala gwa UGX 500,000 buli mwezi, osobola okutereka UGX 50,000 buli mwezi. Mu myezi 12, ojja kuba otterese UGX 600,000, nga tonnabaliramu magoba gonna agayinza okubaawo.",
+   "note": "Savings are the money you set aside from your income and keep instead of spending it on everyday expenses.\n\nSaving money is important because:\n1. It helps you handle emergencies such as illness or losing your job.\n2. It helps you achieve goals such as buying land, building a house, or starting a business.\n3. It helps you avoid unnecessary borrowing.\n4. It helps you prepare financially for the future.\nExample:\n\nIf you earn UGX 500,000 per month and save UGX 50,000 every month, you will have saved UGX 600,000 after 12 months, excluding any interest earned.",
+   "skip": false
+  },
+  "SIT-215": {
+   "text": "Olukiiko lugenda kubaayo ku Monday",
+   "note": "",
+   "skip": false
+  },
+  "SIT-216": {
+   "text": "Item yo etegekeddwa era osobola okujja okujitwaala. Webale nnyo okutulonda!",
+   "note": "",
+   "skip": false
+  },
+  "SIT-217": {
+   "text": "OKULANGIRIRA\n\nTutegeeza abantu bonna nti amazzi gasaliddwako okumala akaseera. Amazzi gajja kudda mu bbanga ttono. Tusaba mwenna okugumiikiriza. Tusonyiwa olw'obutabanguko.",
+   "note": "NOTICE\n\nWe would like to inform everyone that the water supply has been temporarily interrupted. Water will be restored soon. We kindly ask for your patience and apologize for the inconvenience.",
+   "skip": false
+  },
+  "SIT-218": {
+   "text": "Bro, ntuuse bulungi",
+   "note": "",
+   "skip": false
+  },
+  "SIT-219": {
+   "text": "Hello! Tukutegeeza nti omulimu guwedde.",
+   "note": "Hello! We would like to inform you that the work has been completed",
+   "skip": false
+  },
+  "SIT-220": {
+   "text": "Nkujukiza okuleeta ekitabo",
+   "note": "",
+   "skip": false
+  }
+ }
+}

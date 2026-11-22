@@ -1,0 +1,118 @@
+{
+ "LGP-BENCH-INSTRUCTION-003": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-EVERYDAY-006": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-FORMAL-001": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-INSTRUCTION-005": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-INSTRUCTION-006": {
+  "choice": "both_good",
+  "note": ""
+ },
+ "LGP-BENCH-FORMAL-005": {
+  "choice": "both_good",
+  "note": ""
+ },
+ "LGP-BENCH-FACTUALITY-002": {
+  "choice": "A",
+  "note": "Both a re good but A is better, where B is not it started by statting the good big number of people in kampala which is not needed in this questioning at all "
+ },
+ "LGP-BENCH-EVERYDAY-007": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-CODESWITCH-002": {
+  "choice": "both_bad",
+  "note": ""
+ },
+ "LGP-BENCH-FORMAL-003": {
+  "choice": "both_bad",
+  "note": ""
+ },
+ "LGP-BENCH-CODESWITCH-005": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-FORMAL-004": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-CODESWITCH-004": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-EXPLANATION-001": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-EVERYDAY-001": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-FACTUALITY-003": {
+  "choice": "both_bad",
+  "note": ""
+ },
+ "LGP-BENCH-FORMAL-006": {
+  "choice": "both_bad",
+  "note": ""
+ },
+ "LGP-BENCH-EXPLANATION-002": {
+  "choice": "both_good",
+  "note": ""
+ },
+ "LGP-BENCH-EVERYDAY-004": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-EXPLANATION-003": {
+  "choice": "both_good",
+  "note": ""
+ },
+ "LGP-BENCH-CODESWITCH-003": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-CODESWITCH-001": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-EXPLANATION-004": {
+  "choice": "both_good",
+  "note": ""
+ },
+ "LGP-BENCH-EVERYDAY-005": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-FORMAL-002": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-EVERYDAY-003": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-FACTUALITY-001": {
+  "choice": "A",
+  "note": ""
+ },
+ "LGP-BENCH-EVERYDAY-002": {
+  "choice": "B",
+  "note": ""
+ },
+ "LGP-BENCH-INSTRUCTION-004": {
+  "choice": "both_good",
+  "note": ""
+ }
+}
