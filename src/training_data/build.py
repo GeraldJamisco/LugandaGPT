@@ -71,6 +71,21 @@ def months(path):
             for r in (json.loads(l) for l in open(path, encoding="utf-8") if l.strip())]
 
 
+def honesty(path):
+    """v0.6 honesty: decline when unsure a specific thing exists/is right, + contrastive real answers (D-036)."""
+    if not Path(path).exists():
+        return []
+    out=[]
+    for line in open(path, encoding="utf-8"):
+        line=line.strip()
+        if not line: continue
+        r=json.loads(line); text=(r.get("luganda_normalised") or "").strip()
+        if text:
+            prompt=r.get("prompt") or ("Write this in Luganda: "+r["english_situation"])
+            out.append(_msg(r["id"], "honesty_v0.6", prompt, text))
+    return out
+
+
 def engero(path):
     """Proverb completion: cue -> full proverb (from verified engero.txt). D-033."""
     if not Path(path).exists():
@@ -116,7 +131,7 @@ def salt(train_path, check_csv, seed=7, max_salt=None, to_english=True):
     return out, len(fixes), len(drops)
 
 
-def build(root, out_path, repeat_rule=1, repeat_native=1, max_salt=None, salt_to_english=True, repeat_frames=1):
+def build(root, out_path, repeat_rule=1, repeat_native=1, max_salt=None, salt_to_english=True, repeat_frames=1, repeat_honesty=3):
     root = Path(root)
     t = time_days(root / "data/synthetic/time-days-all.csv")
     n = situations(root / "data/synthetic/situations-native-v0.4.jsonl")
@@ -128,7 +143,8 @@ def build(root, out_path, repeat_rule=1, repeat_native=1, max_salt=None, salt_to
     mo = months(root / "data/synthetic/months-comprehension.jsonl")
     cl = clans(root / "data/synthetic/clans-comprehension.jsonl")
     eng = engero(root / "data/synthetic/engero-completion-train-draft.jsonl")
-    rows = t * repeat_rule + n * repeat_native + fr * repeat_frames + th + ld + mo + cl + eng + s
+    ho = honesty(root / "data/synthetic/situations-honesty-v0.6.jsonl")
+    rows = t * repeat_rule + n * repeat_native + fr * repeat_frames + th + ld + mo + cl + eng + ho * repeat_honesty + s
     for r in rows:
         text = " ".join(m["content"] for m in r["messages"])
         if HELDOUT_PATTERN.search(text):
@@ -144,7 +160,7 @@ def build(root, out_path, repeat_rule=1, repeat_native=1, max_salt=None, salt_to
     manifest = {"file": out_path.name, "sha256": digest, "rows": len(rows),
                 "unique_time_days": len(t), "unique_native_situations": len(n), "salt_rows": len(s),
                 "repeat_rule": repeat_rule, "repeat_native": repeat_native, "max_salt": max_salt,
-                "unique_time_frames": len(fr), "repeat_frames": repeat_frames, "unique_trad_hours": len(th), "unique_lubaale_days": len(ld), "unique_months": len(mo), "unique_clans": len(cl), "unique_engero": len(eng), "salt_to_english": salt_to_english,
+                "unique_time_frames": len(fr), "repeat_frames": repeat_frames, "unique_trad_hours": len(th), "unique_lubaale_days": len(ld), "unique_months": len(mo), "unique_clans": len(cl), "unique_engero": len(eng), "unique_honesty": len(ho), "repeat_honesty": repeat_honesty, "salt_to_english": salt_to_english,
                 "salt_corrected": nfix, "salt_dropped": ndrop, "decisions": ["D-020", "D-022", "D-023", "D-024", "D-029", "D-030", "D-031", "D-032", "D-033", "D-034"],
                 "released_D029": ["8:00am", "9:00am", "10:00am", "1:00pm", "2:00pm"],
                 "excluded": ["salt dev/test", "wikipedia", "held-out day facts"]}
@@ -162,5 +178,6 @@ if __name__ == "__main__":
     p.add_argument("--max-salt", type=int, default=None)
     p.add_argument("--no-salt-to-english", action="store_true")
     p.add_argument("--repeat-frames", type=int, default=1)
+    p.add_argument("--repeat-honesty", type=int, default=3)
     a = p.parse_args()
-    print(json.dumps(build(a.root, a.output, a.repeat_rule, a.repeat_native, a.max_salt, not a.no_salt_to_english, a.repeat_frames), indent=1))
+    print(json.dumps(build(a.root, a.output, a.repeat_rule, a.repeat_native, a.max_salt, not a.no_salt_to_english, a.repeat_frames, a.repeat_honesty), indent=1))
