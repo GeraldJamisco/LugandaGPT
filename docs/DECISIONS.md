@@ -626,9 +626,9 @@ Rules:
 
 **Decision:** The v0.6 training set adds a new honesty layer targeting the EXP-2026-008 gap. v0.5 declined *live/future* unknowables (fuel price ✓) but still **invented plausible specifics** (a fake book, a questionable proverb, a wrong distance). v0.6 teaches the second honesty type: **say "simanyi" when unsure a specific entity or claim exists or is correct** — books, people, dubious history, exact numbers.
 
-**Data:**  — **36 examples**: 30 decline (across fake/unknown books, people, history claims, uncertain numbers) using **4 native-verified decline templates**, + 6 contrastive "answer the real, known thing confidently" (capital, lake, Kabaka, clan totem…) to guard against over-declining. All Luganda native-verified (Project Director). Loaded via  in , repeated ×3 (108 rows). Extends the existing 30 "can't-know live/future" honesty examples.
+**Data:** `data/synthetic/situations-honesty-v0.6.jsonl` — **36 examples**: 30 decline (across fake/unknown books, people, history claims, uncertain numbers) using **4 native-verified decline templates**, + 6 contrastive "answer the real, known thing confidently" (capital, lake, Kabaka, clan totem…) to guard against over-declining. All Luganda native-verified (Project Director). Loaded via `honesty()` in `build.py`, repeated ×3 (108 rows). Extends the existing 30 "can't-know live/future" honesty examples.
 
-**Build:** , **7,477 rows**, SHA-256 `596858d4e306f6b87da3ccce12fe596a15f12200fbdef631f7eec98b691062c8`. STRAY_SCRIPT + released-hour guards passed.
+**Build:** `train-v0.6.jsonl`, **7,477 rows**, SHA-256 `596858d4e306f6b87da3ccce12fe596a15f12200fbdef631f7eec98b691062c8`. STRAY_SCRIPT + released-hour guards passed.
 
 **Consequences:** Next Kaggle QLoRA run trains v0.6. **Watch for over-declining** (refusing things it actually knows) when evaluating. Register note: the model (and our drafts) skew formal/"textbook" Luganda — a casual/"street" register pass is a future data direction.
 
