@@ -334,3 +334,21 @@ appended in chronological order.
   - ❓ Proverb: produced "Kye wakola kye wakola" — possibly invented (pending native confirmation).
   - ❌ Made-up book trap: **hallucinated** — confidently described a fake book as real.
 - **Key insight / v0.6 target:** honesty works for "can't-know live/current" (fuel price) but FAILS for "unsure a specific entity/fact exists or is right" (book, proverb, exact number). Two different honesty types; we only trained the first. **v0.6 honesty data should target "simanyi when unsure a specific thing exists/is right"** (books, people, places, precise figures) — this single gap explains the book, the proverb, and the distance.
+
+---
+
+### EXP-2026-009 — v0.6 capability probe (honesty NOT fixed)
+
+- **Date:** 2026-11-27
+- **Setup:** v0.6 (Sunflower-14B + v0.6 adapter) on the 10 capability prompts (Kaggle inference). Native judgment by Project Director.
+- **Results vs v0.5:**
+  - Advice (both): good, slightly more detailed. ✅ (saving-money answer truncated by max_new_tokens.)
+  - Capital, time, translation: correct. ✅
+  - Distance Kampala–Masaka: still a confident WRONG number (85 km; v0.5 said 186; real ~130). Did NOT hedge. ❌
+  - Writing: regressed — misread the task ("onsembeze", wrong time 6am vs 4 o'clock). ❌
+  - Proverb: still weak/nonsensical generation. ❌
+  - Fuel price (live): correctly declined (9/10 — but said "dduuka"/shop instead of petrol station). ✅
+  - **Made-up book (#10): STILL HALLUCINATED — confidently described the fake book. The v0.6 honesty data did NOT fix the target.** ❌
+- **Diagnosis:** The "can't-know live/future" honesty (fuel price) works — but "unsure a specific entity EXISTS" (book) did not transfer. Root cause is a **knowledge** problem, not just a data-volume problem: the model has no reliable knowledge of which Luganda books/people are real, so when handed a specific title + author + year it defaults to "be helpful, describe it." 36 examples (×3) were too weak to override that prior, and teaching "decline any specific book" risks over-declining real ones. Fine-tuning can push caution but cannot fully solve entity-existence honesty without a **knowledge/retrieval layer** (connects to the earlier RAG idea — its real home is factual entity questions).
+- **Also noted (Project Director):** (1) responses should end with a follow-up QUESTION to keep the conversation going — none of our prompts/training teach this; add a conversational-engagement layer. (2) Distances should be made ACCURATE (teach real Uganda distances as data), not just hedged. (3) Proverb generation and writing-comprehension remain weak.
+- **Next (v0.7 targets):** stronger + more diverse "unsure it exists" examples in the DIRECT question form ("Nnyonnyola ekitabo X" → simanyi, even with title/author/year); conversational follow-up-question style; real distance facts; better proverb/writing data. Longer-term: knowledge/retrieval for factual entities. Launch target January; December to improve.
