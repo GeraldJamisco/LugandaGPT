@@ -229,3 +229,5 @@ data/external/**
 *.tar.gz
 runs/
 tools/benchmark-review/_sample/
+
+*.zip
