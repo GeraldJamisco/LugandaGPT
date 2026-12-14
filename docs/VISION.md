@@ -64,14 +64,18 @@ register adaptation, and cultural/linguistic interpretation.
 
 ## Current status
 
-**No trained LugandaGPT model currently exists.** The repository currently
-contains project documentation and, as the project develops, tooling for
-data handling, tokenizer evaluation, and evaluation. Nothing here should be
-interpreted as a claim that a model has been built, trained, or evaluated.
+**Experimental QLoRA adapters exist; no releasable product exists.**
+Adapters v0.2 to v0.4 on `Sunbird/Sunflower-14B` (Qwen3-14B) are archived
+in this repo (`docs/ADAPTER_INVENTORY.md`); v0.5/v0.6 training is recorded
+in `docs/EXPERIMENT_LOG.md` but their adapter files are not in this repo.
+Pilot blind comparisons against base Sunflower are recorded (EXP-2026-004
+to 007) on a 29-item draft set; they are not approved benchmark scores and
+do not establish release readiness. There is still no inference server,
+public API, chat frontend, or assistant modes. Data-rights and consent
+items (SALT CC BY-SA; contributor records) remain open.
 
-Implementation strategy, base model, architecture, tokenizer, parameter
-count, training method, and compute provider remain **undecided** until
-sufficient research and benchmarking are completed. See
+Implementation strategy is therefore partially settled in practice
+(QLoRA on Sunflower-14B under D-017/D-021) but **not formally closed**:
+Gate 5 selection is proposed in `docs/GATE-5-PROPOSAL.md` for Project
+Director review, and D-005 stays Open until approved. See
 `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, and `docs/DECISIONS.md`.
-The working direction in D-017 and `docs/WORKING-PLAN.md` is to benchmark
-Sunbird's Sunflower-14B first.

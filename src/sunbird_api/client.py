@@ -14,6 +14,7 @@ request cap that the caller must raise on purpose.
 import hashlib
 import json
 import os
+import secrets
 import time
 import urllib.error
 import urllib.parse
@@ -24,6 +25,8 @@ from pathlib import Path
 
 BASE_URL = "https://api.sunbird.ai"
 CHAT_PATH = "/tasks/chat/completions"
+TRANSCRIPTION_PATH = "/tasks/audio/transcriptions"
+SPEECH_PATH = "/tasks/audio/speech"
 TOKEN_PATH = "/auth/token"
 ME_PATH = "/auth/me"
 MODELS = ("sunflower-9b", "sunflower-14b")
@@ -131,7 +134,7 @@ class SunbirdClient:
         body = urllib.parse.urlencode(
             {"username": self._username, "password": self._password}
         ).encode("utf-8")
-        _, raw, _, _ = self._send(
+        _, raw, _, _, _ = self._send(
             "POST",
             TOKEN_PATH,
             body=body,
@@ -167,13 +170,49 @@ class SunbirdClient:
         text = raw.decode("utf-8", errors="replace").strip()
         return ApiError(status, text[:MAX_ERROR_TEXT] or "no body")
 
-    def _send(self, method, path, *, body=None, headers=None, authed=True):
+    def _check_cap(self):
+        if self.request_cap is not None and self.requests_made >= self.request_cap:
+            raise BudgetGuardError(
+                f"request cap of {self.request_cap} reached; raise it on purpose to continue"
+            )
+
+    @staticmethod
+    def _audio_hash(data):
+        return hashlib.sha256(data).hexdigest()
+
+    @staticmethod
+    def _multipart_body(audio_bytes, filename, content_type, language):
+        boundary = "LugandaGPT" + secrets.token_hex(18)
+        safe_filename = (
+            str(filename).replace("\r", " ").replace("\n", " ").replace('"', "'")
+            or "voice.webm"
+        )
+        safe_type = (
+            str(content_type).replace("\r", " ").replace("\n", " ").strip()
+            or "audio/webm"
+        )
+        safe_language = str(language).replace("\r", " ").replace("\n", " ").strip()
+        head = (
+            f"--{boundary}\r\n"
+            f'Content-Disposition: form-data; name="language"\r\n\r\n'
+            f"{safe_language}\r\n"
+            f"--{boundary}\r\n"
+            f'Content-Disposition: form-data; name="audio"; filename="{safe_filename}"\r\n'
+            f"Content-Type: {safe_type}\r\n\r\n"
+        ).encode("utf-8")
+        tail = f"\r\n--{boundary}--\r\n".encode("utf-8")
+        return head + audio_bytes + tail, f"multipart/form-data; boundary={boundary}"
+
+    def _send(self, method, path, *, body=None, headers=None, authed=True, accept=None):
         url = self.base_url + path
         attempt = 0
         relogged = False
         while True:
             attempt += 1
-            request_headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+            request_headers = {
+                "User-Agent": USER_AGENT,
+                "Accept": accept or "application/json",
+            }
             request_headers.update(headers or {})
             if authed:
                 request_headers["Authorization"] = "Bearer " + self._require_token()
@@ -185,7 +224,14 @@ class SunbirdClient:
                 with self._urlopen(request, timeout=self.timeout) as response:
                     raw = response.read()
                     status = response.status
-                return status, raw, time.monotonic() - started, attempt
+                    content_type = ""
+                    headers = getattr(response, "headers", None)
+                    if headers is not None:
+                        try:
+                            content_type = headers.get("Content-Type", "") or ""
+                        except Exception:
+                            content_type = ""
+                return status, raw, time.monotonic() - started, attempt, content_type
             except urllib.error.HTTPError as error:
                 status = error.code
                 raw = error.read() if hasattr(error, "read") else b""
@@ -231,7 +277,7 @@ class SunbirdClient:
 
     def check(self):
         """Confirm the token works. Returns the account fields the API reports."""
-        _, raw, _, _ = self._send("GET", ME_PATH)
+        _, raw, _, _, _ = self._send("GET", ME_PATH)
         return self._json(raw)
 
     def chat(
@@ -246,10 +292,7 @@ class SunbirdClient:
         purpose="",
     ):
         self._validate_chat(messages, model, temperature, max_tokens)
-        if self.request_cap is not None and self.requests_made >= self.request_cap:
-            raise BudgetGuardError(
-                f"request cap of {self.request_cap} reached; raise it on purpose to continue"
-            )
+        self._check_cap()
         payload = {
             "model": model,
             "messages": [{"role": m["role"], "content": m["content"]} for m in messages],
@@ -272,7 +315,7 @@ class SunbirdClient:
             "prompt_sha256": prompt_sha256(payload["messages"]),
         }
         try:
-            _, raw, latency, attempts = self._send(
+            _, raw, latency, attempts, _ = self._send(
                 "POST", CHAT_PATH, body=body, headers={"Content-Type": "application/json"}
             )
             data = self._json(raw)
@@ -316,6 +359,131 @@ class SunbirdClient:
             max_tokens=max_tokens,
             purpose=purpose,
         )
+
+    def transcribe_audio(
+        self,
+        audio_bytes,
+        filename="voice.webm",
+        content_type="audio/webm",
+        language="lug",
+        *,
+        purpose="transcribe",
+    ):
+        """Transcribe Luganda audio. Returns the transcription text.
+
+        Sends only the v2.1 fields (audio file + language). Deprecated
+        parameters such as platform/adapter/whisper are rejected by the
+        API with HTTP 422, so they are deliberately not sent.
+        """
+        if not isinstance(audio_bytes, (bytes, bytearray)) or not audio_bytes:
+            raise ConfigError("audio_bytes must be non-empty bytes")
+        if not isinstance(language, str) or not language.strip():
+            raise ConfigError("language must be a non-empty string")
+        self._check_cap()
+        body, multipart_type = self._multipart_body(
+            bytes(audio_bytes), filename, content_type, language.strip()
+        )
+        self.requests_made += 1
+        base = {
+            "created_utc": _utc_now(),
+            "endpoint": TRANSCRIPTION_PATH,
+            "purpose": purpose,
+            "audio_sha256": self._audio_hash(bytes(audio_bytes)),
+            "audio_bytes": len(audio_bytes),
+            "language": language.strip(),
+        }
+        try:
+            _, raw, latency, attempts, _ = self._send(
+                "POST",
+                TRANSCRIPTION_PATH,
+                body=body,
+                headers={"Content-Type": multipart_type},
+            )
+            data = self._json(raw)
+            text = data.get("audio_transcription")
+            if not isinstance(text, str):
+                raise SunbirdError("unexpected transcription response shape")
+            text = text.strip()
+        except SunbirdError as error:
+            status = getattr(error, "status", None)
+            self._ledger({**base, "outcome": type(error).__name__, "http_status": status})
+            raise
+        self._ledger(
+            {
+                **base,
+                "outcome": "ok",
+                "http_status": 200,
+                "latency_s": round(latency, 3),
+                "attempts": attempts,
+                "transcript_chars": len(text),
+            }
+        )
+        return text
+
+    def synthesize_speech(
+        self,
+        text,
+        language="lug",
+        voice="Namuli",
+        *,
+        purpose="synthesize",
+    ):
+        """Synthesize speech. Returns (audio_bytes, content_type)."""
+        if not isinstance(text, str) or not text.strip():
+            raise ConfigError("text to synthesize must be a non-empty string")
+        if not isinstance(language, str) or not language.strip():
+            raise ConfigError("language must be a non-empty string")
+        if not isinstance(voice, str) or not voice.strip():
+            raise ConfigError("voice must be a non-empty string")
+        self._check_cap()
+        payload = {
+            "text": text.strip(),
+            "language": language.strip(),
+            "voice": voice.strip(),
+            "response_mode": "stream",
+        }
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.requests_made += 1
+        base = {
+            "created_utc": _utc_now(),
+            "endpoint": SPEECH_PATH,
+            "purpose": purpose,
+            "text_sha256": hashlib.sha256(body).hexdigest(),
+            "text_chars": len(text.strip()),
+            "language": language.strip(),
+            "voice": voice.strip(),
+        }
+        try:
+            _, raw, latency, attempts, response_type = self._send(
+                "POST",
+                SPEECH_PATH,
+                body=body,
+                headers={"Content-Type": "application/json"},
+                accept="audio/*, application/json",
+            )
+            if not raw:
+                raise SunbirdError("unexpected speech response shape")
+            # A JSON error envelope can arrive with HTTP 200 on some proxies.
+            if (response_type or "").lower().startswith("application/json"):
+                data = self._json(raw)
+                detail = data.get("detail") or data.get("message") or "speech error"
+                raise ApiError(502, str(detail)[:MAX_ERROR_TEXT])
+        except SunbirdError as error:
+            status = getattr(error, "status", None)
+            self._ledger({**base, "outcome": type(error).__name__, "http_status": status})
+            raise
+        self._ledger(
+            {
+                **base,
+                "outcome": "ok",
+                "http_status": 200,
+                "latency_s": round(latency, 3),
+                "attempts": attempts,
+                "audio_bytes": len(raw),
+                "content_type": response_type,
+            }
+        )
+        return raw, (response_type or "audio/mpeg").split(";", 1)[0].strip()
 
     # -- validation and parsing -------------------------------------------
 

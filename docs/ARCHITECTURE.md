@@ -1,26 +1,26 @@
 # Architecture
 
-This document describes **proposed system boundaries** only. It does not
-commit the project to any model family, architecture, parameter count,
-tokenizer, corpus size, or compute provider.
+This document describes **system boundaries**. Sections 1-3 and 6 are
+implemented as tooling; section 4 has been exercised by recorded QLoRA
+runs; section 7 (inference/deployment) is **not implemented**.
 
-> **Status:** Proposal. Nothing described below is implemented.
-> No trained LugandaGPT model currently exists.
+> **Status:** Mixed. Training/evaluation tooling and experimental adapters
+> exist (v0.2-v0.4 archived; v0.5/v0.6 adapter files missing from repo).
+> No inference server, public API, or chat frontend exists.
 
-**UNDECIDED (pending documented experiments):**
-- Model family and architecture
-- Parameter count
-- Tokenizer choice
-- Training corpus size
-- Training method (pre-training, continued pre-training, adaptation)
-- Compute provider
-
-These will be selected through documented experiments and constraints —
-not by assumption. See `docs/DECISIONS.md` (D-005).
+**Selection state (pending Gate 5 approval):**
+- Model family/architecture: `Sunbird/Sunflower-14B` (Qwen3-14B) in
+  practice under D-017/D-021; formal selection proposed in
+  `docs/GATE-5-PROPOSAL.md`. D-005 remains Open until the Director approves.
+- Base revision: unresolved conflict (`"main"` in manifests vs recorded
+  commit `83faf5eb...`). See `docs/ADAPTER_INVENTORY.md`. Do not pin config
+  until Gate 5 is approved.
+- Tokenizer: base-model tokenizer via `AutoTokenizer`; no project tokenizer.
+- Training method: QLoRA (see `docs/TRAINING-REPRODUCIBILITY.md`).
+- Compute provider: episodic RunPod/Kaggle GPUs; no serving deployment.
 
 The working direction (D-017) names Sunflower-14B as the baseline and the
-preferred candidate base. It selects nothing until the base-selection gate
-in `docs/WORKING-PLAN.md`.
+preferred candidate base. Gate 5 in `docs/WORKING-PLAN.md` closes D-005.
 
 ---
 
@@ -47,8 +47,11 @@ Each stage should be independently testable and documented.
   open.
 
 ### 4. Model training or adaptation
-- **Undecided and not implemented.** Runs only after explicit approval, an
-  approved experiment design, and an approved budget.
+- **QLoRA implemented and exercised** (`src/training/train_sunflower.py`,
+  EXP-2026-003 onwards). Runs only after explicit approval, an approved
+  experiment design, and an approved budget (D-021). Adapters inventoried
+  in `docs/ADAPTER_INVENTORY.md`; environment in
+  `docs/TRAINING-REPRODUCIBILITY.md`.
 - On this machine (~8 GB RAM, limited free disk), only code, tests, and
   tiny-sample smoke checks are realistic.
 
@@ -61,7 +64,9 @@ Each stage should be independently testable and documented.
 - See `docs/EVALUATION_PLAN.md`.
 
 ### 7. Inference and future deployment
-- Long-term. Requires an approved, validated model and director sign-off.
+- **Not implemented.** `src/inference/` is empty; batch evaluation via
+  `src/benchmark/run_model.py` is not a serving stack. Requires an
+  approved, validated model and director sign-off (Gate 8).
 
 ---
 
@@ -76,6 +81,8 @@ free disk space**. Therefore:
 
 ## Dependency policy
 
-**No specific ML dependency stack is selected yet.** Framework choice
-follows from the architecture decision, not the reverse. New dependencies
-should be justified and minimal.
+**Training stack pinned from recorded evidence only**
+(`requirements-training.txt`: torch 2.8.0+cu128, transformers 5.22.2,
+peft 0.21.2, bitsandbytes 0.50.2 from EXP-2026-003). Unrecorded packages
+stay explicitly unpinned there. New dependencies should be justified and
+minimal, and recorded per experiment.

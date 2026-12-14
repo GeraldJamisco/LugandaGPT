@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="lg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>LugandaGPT</title>
+<style>
+:root{--bg:#050505;--panel:#171717;--panel2:#242424;--text:#f5f5f5;--muted:#a3a3a3;--line:#2e2e2e;--accent:#ff4d00;--accent2:#ff7a1a}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.app{max-width:760px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:10;background:rgba(5,5,5,.94);border-bottom:1px solid #141414}
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.brand{margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:15px;font-weight:650}
+.brand span{color:var(--muted);font-weight:500}
+.health-badge{font-size:12px;font-weight:700;border-radius:999px;padding:7px 10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);white-space:nowrap}
+.health-badge.ok{color:#7ee2a0;border-color:#1f4d2e}
+.health-badge.offline{color:#ffb4a8;border-color:#5c241c}
+.error-banner{display:none;margin:10px 14px 0;padding:12px 14px;border-radius:16px;background:#3a1410;border:1px solid #7a2b1d;color:#ffd9d2;font-size:14px;line-height:1.45}
+.error-banner.active{display:block}
+.error-banner strong{display:block;margin-bottom:4px}
+.error-banner button{margin-top:8px;border:1px solid #7a2b1d;background:#571f16;color:#ffd9d2;border-radius:999px;padding:7px 11px;font-weight:650;cursor:pointer}
+.tabs{display:flex;gap:8px;padding:2px 12px 12px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--text);color:#050505;border-color:var(--text)}
+button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+main{flex:1;display:flex;flex-direction:column;min-height:0}
+.contextbar{padding:10px 14px 0}
+.domainrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.domainrow label{font-size:13px;color:var(--muted)}
+select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 11px;font-size:14px;min-height:42px}
+details{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+summary{cursor:pointer;padding:12px 14px;font-size:14px;font-weight:600}
+.load-guide-btn{margin:0 12px 10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:650;cursor:pointer;min-height:40px}
+.load-guide-btn:disabled{opacity:.55;cursor:wait}
+details textarea{width:calc(100% - 24px);margin:0 12px 12px;min-height:84px;resize:vertical;background:#101010;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px}
+.directionrow{display:none;gap:8px;align-items:center;margin-top:10px}
+.directionrow.active{display:flex}
+.directionrow button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:650;cursor:pointer}
+.directionrow button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+#messages{flex:1;overflow-y:auto;padding:16px 14px 20px;display:flex;flex-direction:column;gap:14px}
+.empty{margin:auto;text-align:center;color:var(--muted);max-width:420px;padding:22px 10px}
+.empty h1{color:var(--text);font-size:27px;line-height:1.15;margin:0 0 10px}
+.empty p{margin:0;font-size:15px;line-height:1.5}
+.row{display:flex;flex-direction:column}
+.row.user{align-items:flex-end}.row.assistant{align-items:flex-start}
+.bubble{max-width:min(88%,620px);padding:12px 14px;border-radius:20px;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.user .bubble{background:var(--panel2);border-bottom-right-radius:6px}
+.assistant .bubble{background:transparent;padding-left:2px;padding-right:2px}
+.actions{display:flex;gap:8px;margin-top:7px}
+.listen-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:650;cursor:pointer;min-height:38px}
+.listen-btn:disabled{opacity:.55;cursor:wait}
+.composer-wrap{position:sticky;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 72%,transparent)}
+.composer{background:#1c1c1c;border:1px solid #2b2b2b;border-radius:24px;padding:12px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#message-input{width:100%;border:0;background:transparent;color:var(--text);font:inherit;font-size:16px;resize:none;min-height:34px;max-height:130px;padding:2px 2px 8px}
+#message-input::placeholder{color:#8a8a8a}
+.composer-actions{display:flex;align-items:center;gap:8px}
+.chip{border:1px solid #333;background:#292929;color:#ddd;border-radius:12px;padding:8px 10px;font-size:13px;min-height:38px}
+.spacer{flex:1}
+.status{color:var(--muted);font-size:13px;min-height:18px;padding:0 4px 8px;text-align:center}
+.status.error{color:#ffb4a8}
+.mic-btn{width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:23px;cursor:pointer;flex:0 0 auto;box-shadow:0 0 0 6px rgba(255,77,0,.16);touch-action:none}
+.mic-btn.recording{background:#ff1f1f;box-shadow:0 0 0 10px rgba(255,31,31,.18)}
+.mic-btn:disabled,.send-btn:disabled{opacity:.5;cursor:wait}
+.send-btn{width:46px;height:46px;border-radius:50%;border:1px solid #3a3a3a;background:#2b2b2b;color:var(--text);font-size:19px;cursor:pointer;flex:0 0 auto}
+.listening-overlay{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:radial-gradient(circle at 50% 72%,rgba(255,140,0,.28),rgba(5,5,5,.96) 58%);text-align:center;padding:24px}
+.listening-overlay.active{display:grid}
+.orb{width:min(64vw,270px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle,transparent 54%,rgba(255,255,255,.9) 55%,transparent 72%);filter:drop-shadow(0 0 24px rgba(255,255,255,.18));animation:pulse 1.35s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.96);opacity:.72}50%{transform:scale(1.04);opacity:1}}
+.listening-overlay h2{margin:8px 0 6px;font-size:28px}
+.listening-overlay p{margin:0;color:var(--muted)}
+.voice-controls{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:26px}
+.round-btn{width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
+.round-btn.main{width:76px;height:76px;background:var(--accent);border-color:transparent;font-size:28px}
+@media (min-width:760px){.app{border-left:1px solid #161616;border-right:1px solid #161616}#messages{padding-left:22px;padding-right:22px}}
+@media (prefers-reduced-motion:reduce){.orb{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="topbar"><p class="brand">LugandaGPT <span>· AI</span></p><span class="health-badge" id="health-badge" role="status">Checking…</span></div>
+    <div class="error-banner" id="error-banner" role="alert">
+      <strong id="error-banner-title">Backend error</strong>
+      <span id="error-banner-message"></span>
+      <button type="button" id="error-banner-close">Dismiss</button>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Assistant modes">
+      <button class="tab" role="tab" aria-selected="true" data-mode="general" type="button">Emboozi</button>
+      <button class="tab" role="tab" aria-selected="false" data-mode="translate_draft" type="button">Okuvvunula</button>
+      <button class="tab" role="tab" aria-selected="false" data-mode="explainer" type="button">Obuyambi</button>
+    </nav>
+  </header>
+  <main>
+    <section class="contextbar" aria-label="Mode options">
+      <div class="domainrow" id="domain-row" hidden>
+        <label for="domain-select">Eki womenya</label>
+        <select id="domain-select">
+          <option value="agriculture">By&#8217;obulimi · Agriculture</option>
+          <option value="health">By&#8217;obulamu · Health</option>
+          <option value="legal">Amateeka · Legal</option>
+        </select>
+      </div>
+      <details id="reference-details" hidden>
+        <summary>Tandika ne nnyoonnyola ey&#8217;ekika (optional reference)</summary>
+        <button class="load-guide-btn" id="load-guide-btn" type="button">Load Starter Guide</button>
+        <textarea id="context-input" placeholder="Paste a verified note, notice, or reference text here..."></textarea>
+      </details>
+      <div class="directionrow" id="direction-row">
+        <span style="color:var(--muted);font-size:13px">Okuvvunula:</span>
+        <button type="button" id="dir-en-lg" aria-pressed="true">EN → LG</button>
+        <button type="button" id="dir-lg-en" aria-pressed="false">LG → EN</button>
+      </div>
+    </section>
+    <section id="messages" aria-live="polite" aria-label="Conversation">
+      <div class="empty" id="empty-state">
+        <h1>Oli otya? Nnyamba.</h1>
+        <p>Buuza mu Luganda, vvuunula endowooza, oba guya ku bulimi, obulamu, n&#8217;amateeka. Kanda mikirophone oba wandika.</p>
+      </div>
+    </section>
+    <div class="composer-wrap">
+      <div class="status" id="status" role="status">Wandika oba kozesa eddoboozi.</div>
+      <div class="composer">
+        <textarea id="message-input" rows="1" placeholder="Buuza ekintu..."></textarea>
+        <div class="composer-actions">
+          <span class="chip" id="mode-chip">Emboozi</span>
+          <div class="spacer"></div>
+          <button class="send-btn" id="send-btn" type="button" aria-label="Send message" title="Send">↑</button>
+          <button class="mic-btn" id="mic-btn" type="button" aria-label="Hold or tap to record Luganda voice" title="Hold to record">🎙</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="listening-overlay" id="listening-overlay" aria-hidden="true">
+  <div>
+    <div class="orb" aria-hidden="true"></div>
+    <h2 id="listening-title">Nuwuliriza...</h2>
+    <p id="listening-subtitle">Yogera mu Luganda, oluvannyuma lokka.</p>
+    <div class="voice-controls">
+      <button class="round-btn" id="keyboard-btn" type="button" aria-label="Back to keyboard">⌨</button>
+      <button class="round-btn main" id="stop-record-btn" type="button" aria-label="Stop recording">🎙</button>
+      <button class="round-btn" id="cancel-record-btn" type="button" aria-label="Cancel recording">×</button>
+    </div>
+  </div>
+</div>
+<script>
+"use strict";
+const $=(id)=>document.getElementById(id);
+const messagesEl=$("messages"),inputEl=$("message-input"),statusEl=$("status"),sendBtn=$("send-btn"),micBtn=$("mic-btn"),overlayEl=$("listening-overlay");
+let currentMode="general",direction={source:"eng",target:"lug"},history=[],recorder=null,recordedChunks=[],recordStream=null,cancelRecording=false,busy=false;
+function setStatus(t,e){statusEl.textContent=t;statusEl.classList.toggle("error",Boolean(e));}
+function showErrorBanner(title,message){
+  const banner=$("error-banner");if(!banner)return;
+  $("error-banner-title").textContent=title||"Backend error";
+  $("error-banner-message").textContent=message||"Unknown backend error.";
+  banner.classList.add("active");
+}
+function hideErrorBanner(){const banner=$("error-banner");if(banner)banner.classList.remove("active");}
+$("error-banner-close")&&$("error-banner-close").addEventListener("click",hideErrorBanner);
+async function checkHealth(){
+  const badge=$("health-badge");if(!badge)return;
+  try{
+    const data=await fetchJson("/health");
+    if(data.credentials_configured===false){
+      badge.textContent="Connected · token missing";badge.className="health-badge offline";
+      showErrorBanner("Backend connected, Sunbird token missing","The local server is reachable but no SUNBIRD_API_TOKEN is configured. Chat, translation and voice will fail until a token is set in .env or the environment.");
+    }else{
+      badge.textContent="Connected";badge.className="health-badge ok";
+    }
+  }catch(_){
+    badge.textContent="Backend offline";badge.className="health-badge offline";
+    showErrorBanner("Backend offline","Open this page via http://127.0.0.1:8000 with the local server running (python -m inference.server).");
+  }
+}
+function scrollToBottom(){requestAnimationFrame(()=>{messagesEl.scrollTop=messagesEl.scrollHeight;});}
+function autoGrow(){inputEl.style.height="auto";inputEl.style.height=Math.min(inputEl.scrollHeight,130)+"px";}
+async function fetchJson(path,options){
+  let r;
+  try{r=await fetch(path,options);}catch(_){
+    const msg="Backend unreachable at "+path+". Start the server (python -m inference.server) and open http://127.0.0.1:8000.";
+    showErrorBanner("Backend unreachable",msg);throw new Error(msg);
+  }
+  const text=await r.text();let data={};try{data=text?JSON.parse(text):{};}catch(_){data={};}
+  if(!r.ok){
+    const msg=data.message||data.error||("HTTP "+r.status+" from "+path);
+    showErrorBanner("Backend error ("+r.status+")",msg);
+    const err=new Error(msg);err.status=r.status;err.payload=data;throw err;
+  }
+  return data;
+}
+function modeLabel(m){return {general:"Emboozi",translate_draft:"Okuvvunula",explainer:"Obuyambi"}[m]||m;}
+function setMode(mode){
+  currentMode=mode;
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",String(t.dataset.mode===mode)));
+  $("mode-chip").textContent=modeLabel(mode);
+  $("domain-row").hidden=mode!=="explainer";
+  $("reference-details").hidden=mode!=="explainer";
+  $("direction-row").classList.toggle("active",mode==="translate_draft");
+  inputEl.placeholder=mode==="translate_draft"?"Wandika eky'okuvvuunula...":"Buuza ekintu...";
+  setStatus(mode==="translate_draft"?"Londa eddirection y'okuvvuunula.":"Wandika oba kozesa eddoboozi.");
+}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>setMode(t.dataset.mode)));
+function setDirection(s,t){direction={source:s,target:t};$("dir-en-lg").setAttribute("aria-pressed",String(s==="eng"));$("dir-lg-en").setAttribute("aria-pressed",String(s==="lug"));}
+$("dir-en-lg").addEventListener("click",()=>setDirection("eng","lug"));
+$("dir-lg-en").addEventListener("click",()=>setDirection("lug","eng"));
+$("load-guide-btn").addEventListener("click",async()=>{
+  const btn=$("load-guide-btn"),domain=$("domain-select").value,original=btn.textContent;
+  btn.disabled=true;btn.textContent="Loading...";
+  try{
+    const data=await fetchJson("/explainer-context?domain="+encodeURIComponent(domain));
+    $("context-input").value=data.context||"";
+    setStatus("Starter guide yajjuddwa. Kyusa nga bw'oyagala okumanya, oba tumako.");
+  }catch(_){setStatus("Tusobola kujja starter guide. Naako oluvannyuma.",true);}
+  finally{btn.textContent=original;btn.disabled=false;}
+});
+function hideEmpty(){const el=$("empty-state");if(el)el.remove();}
+function addBubble(role,text){
+  hideEmpty();
+  const row=document.createElement("div");row.className="row "+role;
+  const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;row.appendChild(bubble);
+  if(role==="assistant"){
+    const actions=document.createElement("div");actions.className="actions";
+    const btn=document.createElement("button");btn.type="button";btn.className="listen-btn";btn.textContent="🔊 Wuliriza (Listen)";
+    btn.addEventListener("click",()=>playReplyAudio(text,btn));actions.appendChild(btn);row.appendChild(actions);
+  }
+  messagesEl.appendChild(row);scrollToBottom();return row;
+}
+async function playReplyAudio(text,btn){
+  const original=btn.textContent;btn.disabled=true;btn.textContent="Loading audio...";
+  try{
+    const response=await fetch("/synthesize",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text,language:"lug",voice:"Namuli"})});
+    if(!response.ok){
+      const detail=await response.json().catch(()=>({}));
+      const msg=detail.message||detail.error||("HTTP "+response.status+" from /synthesize");
+      showErrorBanner("Listen failed ("+response.status+")",msg);
+      throw new Error(msg);
+    }
+    const blob=await response.blob();const url=URL.createObjectURL(blob);const audio=new Audio(url);
+    audio.addEventListener("ended",()=>URL.revokeObjectURL(url),{once:true});await audio.play();
+  }catch(_){setStatus("Tusobola kuwuliriza si. Try again.",true);}
+  finally{btn.textContent=original;btn.disabled=false;}
+}
+function setBusy(v,t){busy=v;sendBtn.disabled=v;micBtn.disabled=v;if(t)setStatus(t);}
+async function sendCurrentMessage(){
+  const message=inputEl.value.trim();if(!message||busy)return;
+  inputEl.value="";autoGrow();addBubble("user",message);
+  const outgoingHistory=history.slice(-20);history.push({role:"user",content:message});
+  setBusy(true,"Nze nkwuliriza...");
+  try{
+    let reply="";
+    if(currentMode==="translate_draft"){
+      const data=await fetchJson("/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:message,source_language:direction.source,target_language:direction.target})});
+      reply=data.translation||"";
+    }else{
+      const body={message:message,mode:currentMode,history:outgoingHistory};
+      if(currentMode==="explainer"){body.domain=$("domain-select").value;const context=$("context-input").value.trim();if(context)body.context=context;}
+      const data=await fetchJson("/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+      reply=data.reply||"";
+    }
+    addBubble("assistant",reply);history.push({role:"assistant",content:reply});setStatus("Okufuuwa. Wuliriza okumanya okusomeka.");
+  }catch(err){
+    history.pop();addBubble("assistant","Tusobola kwogera buleero. Naako oluvannyuma.");setStatus("Eky'okulabira: "+err.message,true);
+  }finally{setBusy(false);}
+}
+sendBtn.addEventListener("click",sendCurrentMessage);
+inputEl.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendCurrentMessage();}});
+inputEl.addEventListener("input",autoGrow);
+const RECORDER_MIMES=["audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus","audio/mp4"];
+const MIN_RECORD_MS=600,MIN_AUDIO_BYTES=800;
+let recordState="idle",recordStartedAt=0,pendingStop=false,pressStartedAt=0;
+function pickRecorderMime(){
+  if(!window.MediaRecorder)return "";
+  return RECORDER_MIMES.find(m=>{try{return MediaRecorder.isTypeSupported(m);}catch(_){return false;}})||"";
+}
+function mimeForUpload(mime){
+  const m=(mime||"").toLowerCase();
+  if(m.includes("mp4")||m.includes("m4a")||m.includes("aac"))return "audio/mp4";
+  if(m.includes("ogg"))return "audio/ogg";
+  if(m.includes("wav"))return "audio/wav";
+  if(m.includes("mpeg"))return "audio/mpeg";
+  return "audio/webm";
+}
+function showRecordError(title,message){showErrorBanner(title,message);setStatus(message,true);}
+function extensionForMime(mime){if(mime.includes("mp4"))return "m4a";if(mime.includes("ogg"))return "ogg";if(mime.includes("wav"))return "wav";if(mime.includes("mpeg"))return "mp3";return "webm";}
+function cleanupRecorder(){
+  if(recordStream)recordStream.getTracks().forEach(t=>t.stop());
+  recordStream=null;recorder=null;recordState="idle";pendingStop=false;
+  overlayEl.classList.remove("active");overlayEl.setAttribute("aria-hidden","true");
+  micBtn.classList.remove("recording");micBtn.disabled=busy;
+}
+async function finishRecording(){
+  if(recordState==="starting"){pendingStop=true;setStatus("Nuwuliriza... (taliiko)");return;}
+  if(recordState!=="recording"||!recorder)return;
+  recordState="stopping";
+  const mimeType=recorder.mimeType||pickRecorderMime()||"audio/webm";
+  const elapsed=Date.now()-recordStartedAt;
+  recorder.onstop=async()=>{
+    const chunks=recordedChunks,wasCancelled=cancelRecording;cleanupRecorder();
+    if(wasCancelled){setStatus("Okukanya.");return;}
+    const blob=new Blob(chunks,{type:mimeType});
+    if(elapsed<MIN_RECORD_MS||blob.size<MIN_AUDIO_BYTES){
+      showRecordError("Recording too short","Eddoboozi lirale nnyo. Kanda mikirophone, yogera, oluvannyuma lokka.");return;
+    }
+    setStatus("Tuvvuunula eddoboozi lyo...");
+    const uploadType=mimeForUpload(mimeType);
+    try{
+      const response=await fetch("/transcribe",{method:"POST",headers:{"Content-Type":uploadType,"X-Filename":"voice."+extensionForMime(mimeType),"X-Language":"lug"},body:blob});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok){
+        const msg=data.message||data.error||("HTTP "+response.status+" from /transcribe");
+        showRecordError("Transcription failed ("+response.status+")",msg);return;
+      }
+      inputEl.value=data.text||"";autoGrow();setStatus("Eddoboozi lifuukidde omuwandiiso. Tekeza oba tumako.");inputEl.focus();
+    }catch(err){showRecordError("Transcription failed",err.message||"Network error while contacting /transcribe.");}
+  };
+  try{recorder.stop();}catch(_){cleanupRecorder();}
+}
+async function startRecording(){
+  if(busy||recordState!=="idle")return;
+  if(!window.isSecureContext){showRecordError("Microphone needs a secure page","Eddoboozi lyetaagisa http://127.0.0.1:8000 oba https. Wandika awamu oba ggulawo mu 127.0.0.1.");return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){showRecordError("Voice not supported here","Eddoboozi teri mu browser eno. Wandika awamu.");return;}
+  const mimeType=pickRecorderMime();
+  recordState="starting";pendingStop=false;micBtn.disabled=true;
+  try{
+    recordStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recordedChunks=[];cancelRecording=false;
+    recorder=mimeType?new MediaRecorder(recordStream,{mimeType:mimeType}):new MediaRecorder(recordStream);
+    recorder.ondataavailable=e=>{if(e.data&&e.data.size)recordedChunks.push(e.data);};
+    recorder.onerror=()=>{showRecordError("Recording error","Ekyamala eddoboozi. Gezaako nnyo.");cleanupRecorder();};
+    recorder.start(250);recordStartedAt=Date.now();recordState="recording";micBtn.disabled=false;
+    if(pendingStop){finishRecording();return;}
+    micBtn.classList.add("recording");
+    $("listening-title").textContent="Nuwuliriza...";
+    $("listening-subtitle").textContent="Yogera mu Luganda, oluvannyuma lokka.";
+    overlayEl.classList.add("active");overlayEl.setAttribute("aria-hidden","false");
+    setStatus("Nuwuliriza... Kanda mikirophone okumala.");
+  }catch(err){
+    cleanupRecorder();
+    const denied=err&&(err.name==="NotAllowedError"||err.name==="PermissionDeniedError");
+    showRecordError(denied?"Microphone permission denied":"Microphone unavailable",denied?"Omukisa gw'eddoboozi tegwagaaniddwa. Allow microphone access for this site, then try again.":"Tusobola kufuna mikirophone. Wandika awamu oba gezaako browser endala.");
+  }
+}
+micBtn.addEventListener("pointerdown",e=>{
+  e.preventDefault();pressStartedAt=Date.now();
+  if(recordState==="idle")startRecording();
+});
+micBtn.addEventListener("pointerup",()=>{
+  if(recordState!=="recording")return;
+  if(Date.now()-pressStartedAt>=500)finishRecording();
+});
+micBtn.addEventListener("pointercancel",()=>{if(recordState==="recording")finishRecording();});
+micBtn.addEventListener("click",e=>{
+  e.preventDefault();
+  if(recordState==="idle")startRecording();
+  else if(recordState==="recording"&&Date.now()-pressStartedAt<500)finishRecording();
+});
+$("stop-record-btn").addEventListener("click",()=>finishRecording());
+$("cancel-record-btn").addEventListener("click",()=>{cancelRecording=true;if(recordState==="starting"){pendingStop=true;cleanupRecorder();}else if(recorder)recorder.stop();else cleanupRecorder();});
+$("keyboard-btn").addEventListener("click",()=>{cancelRecording=true;if(recorder)recorder.stop();else cleanupRecorder();inputEl.focus();});
+setMode("general");autoGrow();checkHealth();
+</script>
+</body>
+</html>

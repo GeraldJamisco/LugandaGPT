@@ -26,9 +26,15 @@ PREFIX = "Translate from English to Luganda: "
 
 
 class FakeResponse:
-    def __init__(self, payload, status=200):
-        self._raw = json.dumps(payload).encode("utf-8")
+    def __init__(self, payload, status=200, content_type="application/json", headers=None):
+        if isinstance(payload, (bytes, bytearray)):
+            self._raw = bytes(payload)
+        else:
+            self._raw = json.dumps(payload).encode("utf-8")
         self.status = status
+        self.headers = dict(headers or {})
+        if content_type:
+            self.headers.setdefault("Content-Type", content_type)
 
     def read(self):
         return self._raw
@@ -223,6 +229,95 @@ class ClientTests(unittest.TestCase):
 
     def test_repr_does_not_show_the_token(self):
         self.assertNotIn(TOKEN, repr(self.client(ScriptedOpener([]))))
+
+    def test_transcribe_sends_only_audio_and_language(self):
+        opener = ScriptedOpener(
+            [FakeResponse({"audio_transcription": " Oli otya "})]
+        )
+        result = self.client(opener).transcribe_audio(b"voice-bytes")
+        self.assertEqual(result, "Oli otya")
+        request = opener.requests[0]
+        self.assertTrue(request.full_url.endswith("/tasks/audio/transcriptions"))
+        content_type = request.get_header("Content-type")
+        self.assertTrue(content_type.startswith("multipart/form-data; boundary="))
+        sent = request.data
+        self.assertIn(b'name="audio"', sent)
+        self.assertIn(b'filename="voice.webm"', sent)
+        self.assertIn(b"voice-bytes", sent)
+        self.assertIn(b'name="language"', sent)
+        self.assertIn(b"\r\nlug\r\n", sent)
+        for deprecated in (b"platform", b"adapter", b"whisper"):
+            self.assertNotIn(deprecated, sent.lower())
+        self.assertEqual(request.get_header("Authorization"), "Bearer " + TOKEN)
+        record = json.loads(self.ledger.read_text(encoding="utf-8").strip())
+        self.assertEqual(record["endpoint"], "/tasks/audio/transcriptions")
+        self.assertEqual(record["audio_bytes"], len(b"voice-bytes"))
+        self.assertEqual(record["transcript_chars"], len("Oli otya"))
+        self.assertNotIn("voice-bytes", self.ledger.read_text(encoding="utf-8"))
+        self.assertNotIn("Oli otya", self.ledger.read_text(encoding="utf-8"))
+
+    def test_transcribe_rejects_empty_audio_before_request(self):
+        opener = ScriptedOpener([])
+        with self.assertRaises(ConfigError):
+            self.client(opener).transcribe_audio(b"")
+        self.assertEqual(opener.requests, [])
+
+    def test_transcribe_unexpected_shape_is_an_error(self):
+        opener = ScriptedOpener([FakeResponse({"text": "wrong key"})])
+        with self.assertRaises(SunbirdError):
+            self.client(opener).transcribe_audio(b"voice-bytes")
+        record = json.loads(self.ledger.read_text(encoding="utf-8").strip())
+        self.assertEqual(record["outcome"], "SunbirdError")
+
+    def test_synthesize_returns_streamed_audio_bytes_and_type(self):
+        opener = ScriptedOpener(
+            [FakeResponse(b"ID3fake-audio", content_type="audio/mpeg")]
+        )
+        audio, content_type = self.client(opener).synthesize_speech("Oli otya?")
+        self.assertEqual(audio, b"ID3fake-audio")
+        self.assertEqual(content_type, "audio/mpeg")
+        request = opener.requests[0]
+        self.assertTrue(request.full_url.endswith("/tasks/audio/speech"))
+        sent = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(
+            sent,
+            {
+                "text": "Oli otya?",
+                "language": "lug",
+                "voice": "Namuli",
+                "response_mode": "stream",
+            },
+        )
+        self.assertEqual(request.get_header("Accept"), "audio/*, application/json")
+        record = json.loads(self.ledger.read_text(encoding="utf-8").strip())
+        self.assertEqual(record["endpoint"], "/tasks/audio/speech")
+        self.assertEqual(record["audio_bytes"], len(b"ID3fake-audio"))
+        self.assertNotIn("Oli otya", self.ledger.read_text(encoding="utf-8"))
+        self.assertNotIn(TOKEN, self.ledger.read_text(encoding="utf-8"))
+
+    def test_synthesize_rejects_empty_text_before_request(self):
+        opener = ScriptedOpener([])
+        with self.assertRaises(ConfigError):
+            self.client(opener).synthesize_speech("   ")
+        self.assertEqual(opener.requests, [])
+
+    def test_synthesize_json_error_envelope_is_an_api_error(self):
+        opener = ScriptedOpener(
+            [FakeResponse({"detail": "bad voice"}, content_type="application/json")]
+        )
+        with self.assertRaises(ApiError) as caught:
+            self.client(opener).synthesize_speech("Oli otya?")
+        self.assertEqual(caught.exception.status, 502)
+        self.assertIn("bad voice", str(caught.exception))
+
+    def test_speech_cap_blocks_before_any_request(self):
+        opener = ScriptedOpener([])
+        client = self.client(opener, request_cap=0)
+        with self.assertRaises(BudgetGuardError):
+            client.transcribe_audio(b"voice-bytes")
+        with self.assertRaises(BudgetGuardError):
+            client.synthesize_speech("Oli otya?")
+        self.assertEqual(opener.requests, [])
 
 
 class CliTests(unittest.TestCase):
